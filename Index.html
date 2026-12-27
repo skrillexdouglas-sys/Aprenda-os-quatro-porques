@@ -1,0 +1,896 @@
+<!DOCTYPE html>
+<html>
+<head>
+	<meta http-equiv="content-type" content="text/html; charset=utf-8"/>
+	<title></title>
+	<meta name="generator" content="LibreOffice 26.2.5.1 (Linux)"/>
+	<meta name="created" content="00:00:00"/>
+	<meta name="changed" content="00:00:00"/>
+	<style type="text/css">
+		@page { size: 8.27in 11.69in; margin: 0.79in }
+		p { margin-bottom: 0.1in; line-height: 115%; background: transparent }
+		pre { background: transparent }
+		pre.western { font-family: "Liberation Mono", monospace; font-size: 10pt }
+		pre.cjk { font-family: "NSimSun", monospace; font-size: 10pt }
+		pre.ctl { font-family: "Liberation Mono", monospace; font-size: 10pt }
+	</style>
+</head>
+<body lang="en-US" link="#000080" vlink="#800000" dir="ltr"><pre class="western">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;pt-BR&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot;&gt;
+    &lt;title&gt;Os Quatro Porquês — Avaliação Ortográfica&lt;/title&gt;
+    &lt;script src=&quot;https://cdn.tailwindcss.com&quot;&gt;&lt;/script&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.googleapis.com&quot;&gt;
+    &lt;link rel=&quot;preconnect&quot; href=&quot;https://fonts.gstatic.com&quot; crossorigin&gt;
+    &lt;link href=&quot;https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap&quot; rel=&quot;stylesheet&quot;&gt;
+    &lt;style&gt;
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, &quot;Inter&quot;, &quot;SF Pro Display&quot;, &quot;SF Pro Text&quot;, &quot;Helvetica Neue&quot;, Helvetica, Arial, sans-serif;
+            background-color: #09090b;
+            background-image:
+                radial-gradient(ellipse 55% 40% at 50% -10%, rgba(255, 255, 255, 0.055), transparent 72%);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            letter-spacing: -0.011em;
+        }
+
+        /* Textura analógica quase imperceptível */
+        body::before {
+            content: &quot;&quot;;
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.018;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+
+        h1, h2, h3 {
+            text-wrap: balance;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes fadeUp {
+            0% { transform: translateY(8px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .animate-pop {
+            animation: fadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes appleScreenExit {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.985); opacity: 0; }
+        }
+        @keyframes appleScreenEnter {
+            0% { transform: scale(1.012) translateY(8px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .apple-exit {
+            animation: appleScreenExit 0.2s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+            pointer-events: none;
+        }
+        .apple-enter {
+            animation: appleScreenEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-4px); }
+            50% { transform: translateX(4px); }
+        }
+        .animate-shake {
+            animation: shake 0.28s ease-in-out;
+        }
+
+        .apple-btn {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .apple-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+
+        .ios-glass {
+            background: rgba(12, 12, 14, 0.94);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.06),
+                0 40px 100px -30px rgba(0, 0, 0, 0.9);
+        }
+
+        .apple-blue-btn {
+            background: #f4f4f5;
+            color: #09090b;
+            box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.5) inset;
+        }
+        .apple-blue-btn:hover {
+            background: #ffffff;
+        }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body class=&quot;text-zinc-100 flex items-center justify-center p-4 sm:p-6&quot;&gt;
+
+    &lt;!-- Container Principal Minimalista --&gt;
+    &lt;div class=&quot;relative z-10 w-full max-w-2xl ios-glass rounded-2xl overflow-hidden flex flex-col&quot;&gt;
+
+        &lt;!-- Cabeçalho Minimalista --&gt;
+        &lt;header class=&quot;border-b border-white/[0.06] px-6 py-4 sm:px-8 flex items-center justify-between gap-3&quot;&gt;
+            &lt;div class=&quot;flex items-center gap-3&quot;&gt;
+                &lt;div class=&quot;w-7 h-7 rounded-md bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-zinc-200&quot;&gt;
+                    &lt;svg class=&quot;w-3.5 h-3.5&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.6&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+                        &lt;path d=&quot;M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253&quot;/&gt;
+                    &lt;/svg&gt;
+                &lt;/div&gt;
+                &lt;span class=&quot;font-medium text-xs sm:text-sm text-zinc-300 tracking-tight&quot;&gt;Língua Portuguesa&lt;/span&gt;
+            &lt;/div&gt;
+
+            &lt;!-- Ações --&gt;
+            &lt;div class=&quot;flex items-center gap-2&quot;&gt;
+                &lt;button id=&quot;homeBtn&quot; onclick=&quot;returnToMenu()&quot; title=&quot;Retornar ao Menu Inicial&quot; class=&quot;hidden apple-btn text-zinc-400 hover:text-zinc-100 px-2.5 py-1.5 rounded-md font-medium text-xs transition&quot;&gt;
+                    Início
+                &lt;/button&gt;
+                &lt;button id=&quot;soundToggleBtn&quot; onclick=&quot;toggleSound()&quot; title=&quot;Ativar ou Desativar Áudio&quot; class=&quot;apple-btn w-8 h-8 rounded-md hover:bg-white/[0.06] text-zinc-400 hover:text-zinc-100 flex items-center justify-center&quot;&gt;
+                    &lt;svg id=&quot;soundOnIcon&quot; class=&quot;w-4 h-4&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+                        &lt;polygon points=&quot;11 5 6 9 2 9 2 15 6 15 11 19 11 5&quot;&gt;&lt;/polygon&gt;
+                        &lt;path d=&quot;M15.54 8.46a5 5 0 0 1 0 7.07&quot;&gt;&lt;/path&gt;
+                        &lt;path d=&quot;M19.07 4.93a10 10 0 0 1 0 14.14&quot;&gt;&lt;/path&gt;
+                    &lt;/svg&gt;
+                    &lt;svg id=&quot;soundOffIcon&quot; class=&quot;w-4 h-4 hidden&quot; viewBox=&quot;0 0 24 24&quot; fill=&quot;none&quot; stroke=&quot;currentColor&quot; stroke-width=&quot;1.8&quot; stroke-linecap=&quot;round&quot; stroke-linejoin=&quot;round&quot;&gt;
+                        &lt;polygon points=&quot;11 5 6 9 2 9 2 15 6 15 11 19 11 5&quot;&gt;&lt;/polygon&gt;
+                        &lt;line x1=&quot;23&quot; y1=&quot;9&quot; x2=&quot;17&quot; y2=&quot;15&quot;&gt;&lt;/line&gt;
+                        &lt;line x1=&quot;17&quot; y1=&quot;9&quot; x2=&quot;23&quot; y2=&quot;15&quot;&gt;&lt;/line&gt;
+                    &lt;/svg&gt;
+                &lt;/button&gt;
+                &lt;button onclick=&quot;openRulesModal()&quot; class=&quot;apple-btn text-zinc-400 hover:text-zinc-100 px-2.5 py-1.5 rounded-md font-medium text-xs transition&quot;&gt;
+                    Compêndio
+                &lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/header&gt;
+
+        &lt;!-- Área de Conteúdo Dinâmico --&gt;
+        &lt;main class=&quot;p-7 sm:p-12 flex-1 flex flex-col justify-center&quot;&gt;
+
+            &lt;!-- TELA 1: INÍCIO --&gt;
+            &lt;section id=&quot;startScreen&quot; class=&quot;text-center animate-pop py-6 sm:py-8&quot;&gt;
+                &lt;p class=&quot;text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-500 mb-5&quot;&gt;
+                    Avaliação Ortográfica
+                &lt;/p&gt;
+                &lt;h1 class=&quot;text-4xl sm:text-5xl font-medium tracking-[-0.04em] text-zinc-100 mb-5&quot;&gt;
+                    Os Quatro Porquês
+                &lt;/h1&gt;
+                &lt;p class=&quot;text-zinc-400 text-sm sm:text-[15px] leading-relaxed max-w-md mx-auto mb-10 font-normal&quot;&gt;
+                    Cem enunciados cotidianos para aperfeiçoar o domínio da norma culta, divididos em quatro módulos de vinte e cinco questões.
+                &lt;/p&gt;
+
+                &lt;!-- Recorde Discreto --&gt;
+                &lt;div class=&quot;inline-flex items-center gap-2 text-zinc-500 text-xs mb-10 tracking-wide&quot;&gt;
+                    &lt;span&gt;Melhor pontuação&lt;/span&gt;
+                    &lt;span class=&quot;text-zinc-700&quot;&gt;·&lt;/span&gt;
+                    &lt;strong id=&quot;startRecordDisplay&quot; class=&quot;text-zinc-200 font-medium tabular-nums&quot;&gt;0&lt;/strong&gt;
+                    &lt;span&gt;pts&lt;/span&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Guia minimalista das 4 formas --&gt;
+                &lt;div class=&quot;flex flex-wrap justify-center items-center gap-x-5 gap-y-2 mb-12 text-xs text-zinc-500 font-medium tracking-wide&quot;&gt;
+                    &lt;span&gt;por que&lt;/span&gt;
+                    &lt;span class=&quot;text-zinc-800&quot;&gt;/&lt;/span&gt;
+                    &lt;span&gt;por quê&lt;/span&gt;
+                    &lt;span class=&quot;text-zinc-800&quot;&gt;/&lt;/span&gt;
+                    &lt;span&gt;porque&lt;/span&gt;
+                    &lt;span class=&quot;text-zinc-800&quot;&gt;/&lt;/span&gt;
+                    &lt;span&gt;porquê&lt;/span&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;flex flex-col sm:flex-row justify-center gap-3 max-w-md mx-auto&quot;&gt;
+                    &lt;button onclick=&quot;startGame('blocks')&quot; class=&quot;apple-btn apple-blue-btn font-medium text-sm px-8 py-3.5 rounded-lg flex-1&quot;&gt;
+                        Iniciar Módulos
+                    &lt;/button&gt;
+                    &lt;button onclick=&quot;startGame('shuffled')&quot; class=&quot;apple-btn bg-transparent hover:bg-white/[0.04] text-zinc-200 font-medium text-sm px-8 py-3.5 rounded-lg flex-1 border border-white/[0.12]&quot;&gt;
+                        Modo Misto
+                    &lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/section&gt;
+
+            &lt;!-- TELA 2: JOGO ATIVO --&gt;
+            &lt;section id=&quot;gameScreen&quot; class=&quot;hidden flex-col gap-8&quot;&gt;
+                &lt;!-- HUD Linear --&gt;
+                &lt;div class=&quot;flex items-center justify-between border-b border-white/[0.06] pb-4 text-center sm:text-left&quot;&gt;
+                    &lt;div class=&quot;flex flex-col gap-1.5&quot;&gt;
+                        &lt;span class=&quot;text-[10px] uppercase tracking-[0.16em] text-zinc-500 font-medium&quot;&gt;Vidas&lt;/span&gt;
+                        &lt;div id=&quot;livesDisplay&quot; class=&quot;flex items-center gap-1.5 h-3.5&quot; aria-label=&quot;5 de 5 vidas&quot;&gt;
+                            &lt;span class=&quot;w-4 h-1 rounded-full bg-emerald-500/90 transition-colors duration-300&quot;&gt;&lt;/span&gt;
+                            &lt;span class=&quot;w-4 h-1 rounded-full bg-emerald-500/90 transition-colors duration-300&quot;&gt;&lt;/span&gt;
+                            &lt;span class=&quot;w-4 h-1 rounded-full bg-emerald-500/90 transition-colors duration-300&quot;&gt;&lt;/span&gt;
+                            &lt;span class=&quot;w-4 h-1 rounded-full bg-emerald-500/90 transition-colors duration-300&quot;&gt;&lt;/span&gt;
+                            &lt;span class=&quot;w-4 h-1 rounded-full bg-emerald-500/90 transition-colors duration-300&quot;&gt;&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;flex items-center gap-6 sm:gap-8&quot;&gt;
+                        &lt;div class=&quot;flex flex-col&quot;&gt;
+                            &lt;span class=&quot;text-[10px] uppercase tracking-[0.16em] text-zinc-500 font-medium&quot;&gt;Sequência&lt;/span&gt;
+                            &lt;span id=&quot;streakDisplay&quot; class=&quot;text-sm font-medium text-zinc-100 tabular-nums mt-0.5&quot;&gt;0&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;flex flex-col&quot;&gt;
+                            &lt;span class=&quot;text-[10px] uppercase tracking-[0.16em] text-zinc-500 font-medium&quot;&gt;Pontos&lt;/span&gt;
+                            &lt;span id=&quot;scoreDisplay&quot; class=&quot;text-sm font-medium text-zinc-100 tabular-nums mt-0.5&quot;&gt;0&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;flex flex-col&quot;&gt;
+                            &lt;span class=&quot;text-[10px] uppercase tracking-[0.16em] text-zinc-500 font-medium&quot;&gt;Recorde&lt;/span&gt;
+                            &lt;span id=&quot;recordDisplay&quot; class=&quot;text-sm font-medium text-zinc-400 tabular-nums mt-0.5&quot;&gt;0&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Barra de Progresso Fina --&gt;
+                &lt;div class=&quot;w-full&quot;&gt;
+                    &lt;div class=&quot;flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-zinc-500 mb-2.5&quot;&gt;
+                        &lt;div class=&quot;flex items-center gap-2.5&quot;&gt;
+                            &lt;span id=&quot;questionCounter&quot; class=&quot;tabular-nums text-zinc-300&quot;&gt;Questão 1 de 100&lt;/span&gt;
+                            &lt;span class=&quot;text-zinc-700&quot;&gt;·&lt;/span&gt;
+                            &lt;span id=&quot;stageBadge&quot; class=&quot;text-zinc-500&quot;&gt;Módulo 1/4: por que&lt;/span&gt;
+                        &lt;/div&gt;
+                        &lt;div class=&quot;flex items-center gap-2.5&quot;&gt;
+                            &lt;span id=&quot;categoryBadge&quot; class=&quot;uppercase tracking-[0.12em] text-[10px] text-zinc-500&quot;&gt;Cotidiano&lt;/span&gt;
+                            &lt;span class=&quot;text-zinc-700&quot;&gt;·&lt;/span&gt;
+                            &lt;span id=&quot;progressPercent&quot; class=&quot;tabular-nums text-zinc-400&quot;&gt;0%&lt;/span&gt;
+                        &lt;/div&gt;
+                    &lt;/div&gt;
+                    &lt;div class=&quot;w-full h-[2px] bg-white/[0.06] rounded-full overflow-hidden&quot;&gt;
+                        &lt;div id=&quot;progressBar&quot; class=&quot;h-full bg-zinc-200 transition-all duration-500 ease-out&quot; style=&quot;width: 0%;&quot;&gt;&lt;/div&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Frase da Questão --&gt;
+                &lt;div id=&quot;questionCard&quot; class=&quot;py-10 sm:py-12 px-2 text-center min-h-[156px] flex flex-col items-center justify-center&quot;&gt;
+                    &lt;p id=&quot;sentenceDisplay&quot; class=&quot;text-xl sm:text-[26px] font-normal text-zinc-100 leading-[1.55] tracking-[-0.02em]&quot;&gt;
+                        &lt;!-- Frase injetada via JS --&gt;
+                    &lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;!-- Grid de 4 Opções --&gt;
+                &lt;div id=&quot;optionsGrid&quot; class=&quot;grid grid-cols-2 gap-3&quot;&gt;
+                    &lt;button onclick=&quot;checkAnswer('por que', this)&quot; class=&quot;option-btn apple-btn relative bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] text-zinc-100 font-medium text-base sm:text-lg py-4 sm:py-5 rounded-xl&quot;&gt;
+                        &lt;span class=&quot;hidden sm:inline-flex items-center justify-center absolute top-2.5 left-3 text-[10px] font-normal text-zinc-600 tabular-nums&quot;&gt;1&lt;/span&gt;
+                        por que
+                    &lt;/button&gt;
+                    &lt;button onclick=&quot;checkAnswer('por quê', this)&quot; class=&quot;option-btn apple-btn relative bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] text-zinc-100 font-medium text-base sm:text-lg py-4 sm:py-5 rounded-xl&quot;&gt;
+                        &lt;span class=&quot;hidden sm:inline-flex items-center justify-center absolute top-2.5 left-3 text-[10px] font-normal text-zinc-600 tabular-nums&quot;&gt;2&lt;/span&gt;
+                        por quê
+                    &lt;/button&gt;
+                    &lt;button onclick=&quot;checkAnswer('porque', this)&quot; class=&quot;option-btn apple-btn relative bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] text-zinc-100 font-medium text-base sm:text-lg py-4 sm:py-5 rounded-xl&quot;&gt;
+                        &lt;span class=&quot;hidden sm:inline-flex items-center justify-center absolute top-2.5 left-3 text-[10px] font-normal text-zinc-600 tabular-nums&quot;&gt;3&lt;/span&gt;
+                        porque
+                    &lt;/button&gt;
+                    &lt;button onclick=&quot;checkAnswer('porquê', this)&quot; class=&quot;option-btn apple-btn relative bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] text-zinc-100 font-medium text-base sm:text-lg py-4 sm:py-5 rounded-xl&quot;&gt;
+                        &lt;span class=&quot;hidden sm:inline-flex items-center justify-center absolute top-2.5 left-3 text-[10px] font-normal text-zinc-600 tabular-nums&quot;&gt;4&lt;/span&gt;
+                        porquê
+                    &lt;/button&gt;
+                &lt;/div&gt;
+
+                &lt;p class=&quot;hidden sm:block text-center text-[11px] text-zinc-600 -mt-3 tracking-wide&quot;&gt;
+                    Teclas 1–4 para responder · Enter para prosseguir
+                &lt;/p&gt;
+            &lt;/section&gt;
+
+            &lt;!-- TELA 3: RESUMO FINAL --&gt;
+            &lt;section id=&quot;endScreen&quot; class=&quot;hidden text-center py-6 sm:py-8&quot;&gt;
+                &lt;p id=&quot;endOverline&quot; class=&quot;text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-500 mb-4&quot;&gt;
+                    Avaliação Concluída
+                &lt;/p&gt;
+                &lt;h2 id=&quot;endTitle&quot; class=&quot;text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-zinc-100 mb-3&quot;&gt;
+                    Desempenho Registrado
+                &lt;/h2&gt;
+                &lt;p id=&quot;endSubtitle&quot; class=&quot;text-zinc-400 text-sm max-w-md mx-auto mb-10 leading-relaxed&quot;&gt;
+                    Confira a síntese da sua sessão abaixo.
+                &lt;/p&gt;
+
+                &lt;div class=&quot;grid grid-cols-3 gap-4 border-y border-white/[0.06] py-6 mb-10 max-w-md mx-auto&quot;&gt;
+                    &lt;div&gt;
+                        &lt;span class=&quot;block text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1&quot;&gt;Acertos&lt;/span&gt;
+                        &lt;span id=&quot;endCorrect&quot; class=&quot;text-xl font-medium text-zinc-100 tabular-nums&quot;&gt;0/100&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div&gt;
+                        &lt;span class=&quot;block text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1&quot;&gt;Precisão&lt;/span&gt;
+                        &lt;span id=&quot;endAccuracy&quot; class=&quot;text-xl font-medium text-zinc-100 tabular-nums&quot;&gt;0%&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;div&gt;
+                        &lt;span class=&quot;block text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1&quot;&gt;Pontuação&lt;/span&gt;
+                        &lt;span id=&quot;endScore&quot; class=&quot;text-xl font-medium text-zinc-100 tabular-nums&quot;&gt;0&lt;/span&gt;
+                    &lt;/div&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;flex flex-col sm:flex-row justify-center gap-3 max-w-md mx-auto&quot;&gt;
+                    &lt;button id=&quot;endPrimaryBtn&quot; onclick=&quot;startGame('shuffled')&quot; class=&quot;apple-btn apple-blue-btn font-medium text-sm px-8 py-3.5 rounded-lg flex-1&quot;&gt;
+                        Avançar para Modo Misto
+                    &lt;/button&gt;
+                    &lt;button onclick=&quot;returnToMenu()&quot; class=&quot;apple-btn bg-transparent hover:bg-white/[0.04] text-zinc-200 font-medium text-sm px-8 py-3.5 rounded-lg flex-1 border border-white/[0.12]&quot;&gt;
+                        Retornar ao Início
+                    &lt;/button&gt;
+                &lt;/div&gt;
+            &lt;/section&gt;
+        &lt;/main&gt;
+    &lt;/div&gt;
+
+    &lt;!-- MODAL CENTRAL DE EXPLICAÇÃO (FEEDBACK) --&gt;
+    &lt;div id=&quot;feedbackModal&quot; class=&quot;hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md&quot;&gt;
+        &lt;div class=&quot;ios-glass w-full max-w-md rounded-2xl p-7 sm:p-8 text-center animate-pop&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot; aria-live=&quot;polite&quot;&gt;
+            &lt;div id=&quot;feedbackStatusPill&quot; class=&quot;inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] mb-4&quot;&gt;
+                &lt;!-- Status injetado via JS --&gt;
+            &lt;/div&gt;
+            &lt;h3 id=&quot;feedbackTitle&quot; class=&quot;text-xl sm:text-2xl font-medium tracking-[-0.02em] text-zinc-100 mb-3&quot;&gt;
+                &lt;!-- Título --&gt;
+            &lt;/h3&gt;
+            &lt;p id=&quot;feedbackText&quot; class=&quot;text-zinc-400 text-sm leading-relaxed mb-7&quot;&gt;
+                &lt;!-- Explicação --&gt;
+            &lt;/p&gt;
+            &lt;div class=&quot;flex flex-col gap-2.5&quot;&gt;
+                &lt;button id=&quot;nextBtn&quot; onclick=&quot;nextQuestion()&quot; class=&quot;apple-btn apple-blue-btn w-full font-medium text-sm py-3.5 rounded-lg&quot;&gt;
+                    Prosseguir
+                &lt;/button&gt;
+                &lt;button id=&quot;continueShuffledBtn&quot; onclick=&quot;continueShuffled()&quot; class=&quot;hidden apple-btn bg-transparent hover:bg-white/[0.05] text-zinc-300 font-medium text-sm py-3 rounded-lg border border-white/[0.12]&quot;&gt;
+                    Continuar mesmo assim
+                &lt;/button&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;!-- MODAL COMPÊNDIO (REGRAS FORMAIS) --&gt;
+    &lt;div id=&quot;rulesModal&quot; class=&quot;hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md&quot;&gt;
+        &lt;div class=&quot;ios-glass w-full max-w-lg rounded-2xl p-7 sm:p-8 animate-pop max-h-[85vh] overflow-y-auto&quot; role=&quot;dialog&quot; aria-modal=&quot;true&quot;&gt;
+            &lt;div class=&quot;flex items-center justify-between border-b border-white/[0.06] pb-4 mb-6&quot;&gt;
+                &lt;h2 class=&quot;text-lg font-medium tracking-[-0.02em] text-zinc-100&quot;&gt;Compêndio Ortográfico&lt;/h2&gt;
+                &lt;button onclick=&quot;closeRulesModal()&quot; class=&quot;apple-btn text-zinc-500 hover:text-zinc-100 text-sm px-2 py-1&quot;&gt;Fechar&lt;/button&gt;
+            &lt;/div&gt;
+
+            &lt;div class=&quot;space-y-5 text-sm&quot;&gt;
+                &lt;div class=&quot;border-b border-white/[0.05] pb-4&quot;&gt;
+                    &lt;div class=&quot;flex items-baseline justify-between mb-1&quot;&gt;
+                        &lt;span class=&quot;font-medium text-zinc-100&quot;&gt;por que&lt;/span&gt;
+                        &lt;span class=&quot;text-[11px] uppercase tracking-[0.12em] text-zinc-500&quot;&gt;Separado e sem acento&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;p class=&quot;text-zinc-400 leading-relaxed&quot;&gt;
+                        Emprega-se em interrogações diretas ou indiretas (equivalendo a &lt;em&gt;por qual razão&lt;/em&gt;) e quando corresponde a &lt;em&gt;pelo qual&lt;/em&gt; ou suas flexões.
+                    &lt;/p&gt;
+                    &lt;p class=&quot;text-zinc-500 text-xs mt-2 italic&quot;&gt;Ex.: Por que o relatório ainda não foi concluído?&lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;border-b border-white/[0.05] pb-4&quot;&gt;
+                    &lt;div class=&quot;flex items-baseline justify-between mb-1&quot;&gt;
+                        &lt;span class=&quot;font-medium text-zinc-100&quot;&gt;por quê&lt;/span&gt;
+                        &lt;span class=&quot;text-[11px] uppercase tracking-[0.12em] text-zinc-500&quot;&gt;Separado e com acento&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;p class=&quot;text-zinc-400 leading-relaxed&quot;&gt;
+                        Utiliza-se exclusivamente no término de frases ou imediatamente antes de sinal de pontuação (ponto final, interrogação, reticências ou vírgula).
+                    &lt;/p&gt;
+                    &lt;p class=&quot;text-zinc-500 text-xs mt-2 italic&quot;&gt;Ex.: A reunião foi adiada e ninguém informou por quê.&lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div class=&quot;border-b border-white/[0.05] pb-4&quot;&gt;
+                    &lt;div class=&quot;flex items-baseline justify-between mb-1&quot;&gt;
+                        &lt;span class=&quot;font-medium text-zinc-100&quot;&gt;porque&lt;/span&gt;
+                        &lt;span class=&quot;text-[11px] uppercase tracking-[0.12em] text-zinc-500&quot;&gt;Junto e sem acento&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;p class=&quot;text-zinc-400 leading-relaxed&quot;&gt;
+                        Atua como conjunção causal ou explicativa, podendo ser substituído por &lt;em&gt;pois&lt;/em&gt;, &lt;em&gt;visto que&lt;/em&gt; ou &lt;em&gt;uma vez que&lt;/em&gt;.
+                    &lt;/p&gt;
+                    &lt;p class=&quot;text-zinc-500 text-xs mt-2 italic&quot;&gt;Ex.: O prazo foi prorrogado porque houve imprevisto técnico.&lt;/p&gt;
+                &lt;/div&gt;
+
+                &lt;div&gt;
+                    &lt;div class=&quot;flex items-baseline justify-between mb-1&quot;&gt;
+                        &lt;span class=&quot;font-medium text-zinc-100&quot;&gt;porquê&lt;/span&gt;
+                        &lt;span class=&quot;text-[11px] uppercase tracking-[0.12em] text-zinc-500&quot;&gt;Junto e com acento&lt;/span&gt;
+                    &lt;/div&gt;
+                    &lt;p class=&quot;text-zinc-400 leading-relaxed&quot;&gt;
+                        Funciona como substantivo, sinônimo de &lt;em&gt;motivo&lt;/em&gt; ou &lt;em&gt;razão&lt;/em&gt;. Geralmente vem antecedido por artigo, pronome ou numeral.
+                    &lt;/p&gt;
+                    &lt;p class=&quot;text-zinc-500 text-xs mt-2 italic&quot;&gt;Ex.: Desejamos compreender o porquê dessa decisão.&lt;/p&gt;
+                &lt;/div&gt;
+            &lt;/div&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+
+    &lt;script&gt;
+        // --- BANCO DE 100 FRASES COTIDIANAS (25 de cada tipo) ---
+        const questions = [
+            // BLOCO 1: POR QUE (25)
+            { s: &quot;____ você não respondeu minha mensagem ontem?&quot;, a: &quot;por que&quot;, c: &quot;WhatsApp&quot;, r: &quot;Emprega-se em perguntas diretas, equivalendo a «por qual motivo».&quot; },
+            { s: &quot;Não entendi ____ ele saiu da reunião sem falar nada.&quot;, a: &quot;por que&quot;, c: &quot;Trabalho&quot;, r: &quot;Interrogação indireta: equivale a «por qual razão».&quot; },
+            { s: &quot;____ o ônibus está demorando tanto hoje?&quot;, a: &quot;por que&quot;, c: &quot;Cotidiano&quot;, r: &quot;Início de frase interrogativa direta.&quot; },
+            { s: &quot;Os caminhos ____ passei me ensinaram muito.&quot;, a: &quot;por que&quot;, c: &quot;Reflexão&quot;, r: &quot;Equivale a «pelos quais».&quot; },
+            { s: &quot;Queria saber ____ a internet caiu de novo.&quot;, a: &quot;por que&quot;, c: &quot;Tecnologia&quot;, r: &quot;Equivale a «por qual razão» em pergunta indireta.&quot; },
+            { s: &quot;____ você não vai à festa no sábado?&quot;, a: &quot;por que&quot;, c: &quot;Social&quot;, r: &quot;Pergunta direta: equivale a «por qual motivo».&quot; },
+            { s: &quot;Essa é a razão ____ decidi mudar de cidade.&quot;, a: &quot;por que&quot;, c: &quot;Vida&quot;, r: &quot;Equivale a «pela qual».&quot; },
+            { s: &quot;____ o café acabou tão rápido?&quot;, a: &quot;por que&quot;, c: &quot;Casa&quot;, r: &quot;Pergunta direta no início da frase.&quot; },
+            { s: &quot;Ninguém soube dizer ____ o voo atrasou.&quot;, a: &quot;por que&quot;, c: &quot;Viagem&quot;, r: &quot;Pergunta indireta: equivale a «por qual motivo».&quot; },
+            { s: &quot;____ você acordou tão cedo em pleno domingo?&quot;, a: &quot;por que&quot;, c: &quot;Cotidiano&quot;, r: &quot;Interrogação direta.&quot; },
+            { s: &quot;A situação ____ estamos passando é passageira.&quot;, a: &quot;por que&quot;, c: &quot;Reflexão&quot;, r: &quot;Equivale a «pela qual».&quot; },
+            { s: &quot;____ o cachorro está latindo sem parar?&quot;, a: &quot;por que&quot;, c: &quot;Casa&quot;, r: &quot;Pergunta direta.&quot; },
+            { s: &quot;Me conta ____ você ficou chateado comigo.&quot;, a: &quot;por que&quot;, c: &quot;WhatsApp&quot;, r: &quot;Interrogação indireta: equivale a «por qual razão».&quot; },
+            { s: &quot;____ as coisas sempre somem quando a gente precisa?&quot;, a: &quot;por que&quot;, c: &quot;Humor&quot;, r: &quot;Pergunta direta.&quot; },
+            { s: &quot;Os motivos ____ briguei já não importam mais.&quot;, a: &quot;por que&quot;, c: &quot;Relacionamento&quot;, r: &quot;Equivale a «pelos quais».&quot; },
+            { s: &quot;____ você desligou o ar-condicionado?&quot;, a: &quot;por que&quot;, c: &quot;Casa&quot;, r: &quot;Pergunta direta.&quot; },
+            { s: &quot;Quero entender ____ o preço subiu tanto.&quot;, a: &quot;por que&quot;, c: &quot;Economia&quot;, r: &quot;Interrogação indireta.&quot; },
+            { s: &quot;____ o filme acabou sem final?&quot;, a: &quot;por que&quot;, c: &quot;Cinema&quot;, r: &quot;Pergunta direta.&quot; },
+            { s: &quot;A rua ____ costumávamos andar foi reformada.&quot;, a: &quot;por que&quot;, c: &quot;Memória&quot;, r: &quot;Equivale a «pela qual».&quot; },
+            { s: &quot;____ você não prova um pedaço do bolo?&quot;, a: &quot;por que&quot;, c: &quot;Casa&quot;, r: &quot;Pergunta direta.&quot; },
+            { s: &quot;Gostaria de saber ____ meu pedido foi cancelado.&quot;, a: &quot;por que&quot;, c: &quot;Compras&quot;, r: &quot;Interrogação indireta.&quot; },
+            { s: &quot;____ ninguém me avisou da mudança de horário?&quot;, a: &quot;por que&quot;, c: &quot;Trabalho&quot;, r: &quot;Pergunta direta.&quot; },
+            { s: &quot;O túnel ____ o trem passou era muito escuro.&quot;, a: &quot;por que&quot;, c: &quot;Viagem&quot;, r: &quot;Equivale a «pelo qual».&quot; },
+            { s: &quot;____ você está rindo sozinho olhando pro celular?&quot;, a: &quot;por que&quot;, c: &quot;WhatsApp&quot;, r: &quot;Pergunta direta.&quot; },
+            { s: &quot;Ainda não descobri ____ o alarme não tocou.&quot;, a: &quot;por que&quot;, c: &quot;Cotidiano&quot;, r: &quot;Interrogação indireta.&quot; },
+
+            // BLOCO 2: PORQUE (25)
+            { s: &quot;Não fui ao trabalho hoje ____ acordei passando mal.&quot;, a: &quot;porque&quot;, c: &quot;Trabalho&quot;, r: &quot;Conjunção causal: equivale a «pois» ou «visto que».&quot; },
+            { s: &quot;Estudei bastante ____ quero passar na prova.&quot;, a: &quot;porque&quot;, c: &quot;Estudos&quot;, r: &quot;Conjunção explicativa/causal.&quot; },
+            { s: &quot;Cheguei atrasado ____ o trânsito estava parado.&quot;, a: &quot;porque&quot;, c: &quot;Cotidiano&quot;, r: &quot;Introduz a causa; equivale a «pois».&quot; },
+            { s: &quot;Leve um casaco ____ vai esfriar à noite.&quot;, a: &quot;porque&quot;, c: &quot;Clima&quot;, r: &quot;Justificativa ou explicação.&quot; },
+            { s: &quot;Desliguei o celular ____ precisava descansar.&quot;, a: &quot;porque&quot;, c: &quot;Bem-estar&quot;, r: &quot;Conjunção causal.&quot; },
+            { s: &quot;Não comprei o tênis ____ estava muito caro.&quot;, a: &quot;porque&quot;, c: &quot;Compras&quot;, r: &quot;Apresenta a razão do fato anterior.&quot; },
+            { s: &quot;Ela sorriu ____ recebeu uma ótima notícia.&quot;, a: &quot;porque&quot;, c: &quot;Social&quot;, r: &quot;Equivale a «pois».&quot; },
+            { s: &quot;Beba água ____ está muito calor hoje.&quot;, a: &quot;porque&quot;, c: &quot;Saúde&quot;, r: &quot;Conjunção explicativa.&quot; },
+            { s: &quot;Fiquei em casa ____ começou a chover forte.&quot;, a: &quot;porque&quot;, c: &quot;Clima&quot;, r: &quot;Conjunção causal.&quot; },
+            { s: &quot;Ele não atendeu ____ estava em reunião.&quot;, a: &quot;porque&quot;, c: &quot;Trabalho&quot;, r: &quot;Equivale a «pois».&quot; },
+            { s: &quot;Voltei mais cedo ____ estava cansado.&quot;, a: &quot;porque&quot;, c: &quot;Cotidiano&quot;, r: &quot;Indica a causa.&quot; },
+            { s: &quot;Guarde a comida na geladeira ____ pode estragar.&quot;, a: &quot;porque&quot;, c: &quot;Casa&quot;, r: &quot;Conjunção explicativa.&quot; },
+            { s: &quot;Não vi o jogo ____ fiquei sem energia em casa.&quot;, a: &quot;porque&quot;, c: &quot;Esporte&quot;, r: &quot;Conjunção causal.&quot; },
+            { s: &quot;Ela trouxe flores ____ era aniversário da mãe.&quot;, a: &quot;porque&quot;, c: &quot;Família&quot;, r: &quot;Justifica a ação.&quot; },
+            { s: &quot;Corra ____ o portão já vai fechar.&quot;, a: &quot;porque&quot;, c: &quot;Cotidiano&quot;, r: &quot;Conjunção explicativa.&quot; },
+            { s: &quot;Acho que vai chover ____ o céu está muito escuro.&quot;, a: &quot;porque&quot;, c: &quot;Clima&quot;, r: &quot;Indica explicação/dedução.&quot; },
+            { s: &quot;Não mandei áudio ____ estou sem voz.&quot;, a: &quot;porque&quot;, c: &quot;WhatsApp&quot;, r: &quot;Conjunção causal.&quot; },
+            { s: &quot;Troquei de operadora ____ o sinal vivia caindo.&quot;, a: &quot;porque&quot;, c: &quot;Tecnologia&quot;, r: &quot;Equivale a «visto que».&quot; },
+            { s: &quot;Saí sem almoçar ____ estava sem fome.&quot;, a: &quot;porque&quot;, c: &quot;Cotidiano&quot;, r: &quot;Conjunção causal.&quot; },
+            { s: &quot;Economizei o ano todo ____ quero viajar nas férias.&quot;, a: &quot;porque&quot;, c: &quot;Viagem&quot;, r: &quot;Indica explicação.&quot; },
+            { s: &quot;Feche a janela ____ está entrando muito vento.&quot;, a: &quot;porque&quot;, c: &quot;Casa&quot;, r: &quot;Conjunção explicativa.&quot; },
+            { s: &quot;Perdi a hora ____ o celular descarregou.&quot;, a: &quot;porque&quot;, c: &quot;Cotidiano&quot;, r: &quot;Conjunção causal.&quot; },
+            { s: &quot;Não entrei na piscina ____ a água estava gelada.&quot;, a: &quot;porque&quot;, c: &quot;Lazer&quot;, r: &quot;Equivale a «pois».&quot; },
+            { s: &quot;Ele ficou feliz ____ conseguiu o emprego.&quot;, a: &quot;porque&quot;, c: &quot;Trabalho&quot;, r: &quot;Conjunção causal.&quot; },
+            { s: &quot;Anota isso ____ você vai acabar esquecendo.&quot;, a: &quot;porque&quot;, c: &quot;Estudos&quot;, r: &quot;Conjunção explicativa.&quot; },
+
+            // BLOCO 3: POR QUÊ (25)
+            { s: &quot;Você não quer mais ir ao cinema, ____?&quot;, a: &quot;por quê&quot;, c: &quot;Lazer&quot;, r: &quot;Final de frase antes de ponto de interrogação: leva acento.&quot; },
+            { s: &quot;Ele saiu mais cedo e ninguém sabe ____.&quot;, a: &quot;por quê&quot;, c: &quot;Trabalho&quot;, r: &quot;Final de frase antes do ponto final.&quot; },
+            { s: &quot;Você parou de falar comigo. ____?&quot;, a: &quot;por quê&quot;, c: &quot;WhatsApp&quot;, r: &quot;Isolado no fim da pergunta.&quot; },
+            { s: &quot;Ela estava chorando, mas não me disse ____.&quot;, a: &quot;por quê&quot;, c: &quot;Social&quot;, r: &quot;Final de oração antes de pontuação.&quot; },
+            { s: &quot;O projeto foi cancelado e não explicaram ____.&quot;, a: &quot;por quê&quot;, c: &quot;Trabalho&quot;, r: &quot;Final de frase: forma tônica acentuada.&quot; },
+            { s: &quot;Vai mudar de curso? ____?&quot;, a: &quot;por quê&quot;, c: &quot;Estudos&quot;, r: &quot;Antes de ponto de interrogação.&quot; },
+            { s: &quot;Tudo acabou de repente, sem sabermos ____.&quot;, a: &quot;por quê&quot;, c: &quot;Reflexão&quot;, r: &quot;Final de frase.&quot; },
+            { s: &quot;Você apagou a mensagem ____?&quot;, a: &quot;por quê&quot;, c: &quot;WhatsApp&quot;, r: &quot;Final de frase interrogativa.&quot; },
+            { s: &quot;Eles brigaram de novo, mas eu não entendi ____.&quot;, a: &quot;por quê&quot;, c: &quot;Família&quot;, r: &quot;Final de frase antes do ponto.&quot; },
+            { s: &quot;Não vou comprar isso. — ____?&quot;, a: &quot;por quê&quot;, c: &quot;Compras&quot;, r: &quot;Pergunta isolada antes da interrogação.&quot; },
+            { s: &quot;Ele ficou muito bravo, e com razão... mas ____?&quot;, a: &quot;por quê&quot;, c: &quot;Cotidiano&quot;, r: &quot;Antes do ponto de interrogação.&quot; },
+            { s: &quot;O evento foi adiado, só não avisaram ____.&quot;, a: &quot;por quê&quot;, c: &quot;Social&quot;, r: &quot;Final de frase.&quot; },
+            { s: &quot;Você está olhando pra mim assim ____?&quot;, a: &quot;por quê&quot;, c: &quot;Humor&quot;, r: &quot;Antes de pontuação final.&quot; },
+            { s: &quot;Meu cartão foi recusado e não sei ____.&quot;, a: &quot;por quê&quot;, c: &quot;Finanças&quot;, r: &quot;Final de frase.&quot; },
+            { s: &quot;Hoje eu acordei meio triste, sem saber ____.&quot;, a: &quot;por quê&quot;, c: &quot;Sentimentos&quot;, r: &quot;Final de frase.&quot; },
+            { s: &quot;Vai embora tão cedo ____?&quot;, a: &quot;por quê&quot;, c: &quot;Festa&quot;, r: &quot;Final de pergunta.&quot; },
+            { s: &quot;A luz apagou do nada e ninguém viu ____.&quot;, a: &quot;por quê&quot;, c: &quot;Casa&quot;, r: &quot;Final de frase.&quot; },
+            { s: &quot;Ele desistiu da viagem, mas não contou ____.&quot;, a: &quot;por quê&quot;, c: &quot;Viagem&quot;, r: &quot;Final de frase.&quot; },
+            { s: &quot;Você mudou a senha do Wi-Fi ____?&quot;, a: &quot;por quê&quot;, c: &quot;Casa&quot;, r: &quot;Final de frase interrogativa.&quot; },
+            { s: &quot;A loja fechou as portas e ninguém sabe ____.&quot;, a: &quot;por quê&quot;, c: &quot;Comércio&quot;, r: &quot;Final de frase.&quot; },
+            { s: &quot;Vai desligar o computador ____?&quot;, a: &quot;por quê&quot;, c: &quot;Trabalho&quot;, r: &quot;Final de frase interrogativa.&quot; },
+            { s: &quot;O cachorro está escondido, mas não sei ____.&quot;, a: &quot;por quê&quot;, c: &quot;Pets&quot;, r: &quot;Final de frase.&quot; },
+            { s: &quot;Você está rindo disso ____?&quot;, a: &quot;por quê&quot;, c: &quot;Social&quot;, r: &quot;Final de frase interrogativa.&quot; },
+            { s: &quot;A reunião acabou rápido e nem disseram ____.&quot;, a: &quot;por quê&quot;, c: &quot;Trabalho&quot;, r: &quot;Final de frase.&quot; },
+            { s: &quot;Não quero mais falar sobre isso, e você sabe ____.&quot;, a: &quot;por quê&quot;, c: &quot;Diálogo&quot;, r: &quot;Final de frase antes do ponto final.&quot; },
+
+            // BLOCO 4: PORQUÊ (25)
+            { s: &quot;Quero entender o ____ de tanta confusão.&quot;, a: &quot;porquê&quot;, c: &quot;Cotidiano&quot;, r: &quot;Substantivo antecedido por artigo «o»; equivale a «o motivo».&quot; },
+            { s: &quot;Não há um ____ para essa demora toda.&quot;, a: &quot;porquê&quot;, c: &quot;Trabalho&quot;, r: &quot;Substantivo antecedido por artigo «um».&quot; },
+            { s: &quot;Cada atitude tem o seu ____.&quot;, a: &quot;porquê&quot;, c: &quot;Reflexão&quot;, r: &quot;Substantivo precedido por «o seu».&quot; },
+            { s: &quot;Ele me deu um ____ convincente para faltar.&quot;, a: &quot;porquê&quot;, c: &quot;Escola&quot;, r: &quot;Substantivo: equivale a «um motivo».&quot; },
+            { s: &quot;Você precisa saber o ____ das regras.&quot;, a: &quot;porquê&quot;, c: &quot;Estudos&quot;, r: &quot;Substantivo antecedido por artigo definido.&quot; },
+            { s: &quot;Explique-me o ____ da sua decisão.&quot;, a: &quot;porquê&quot;, c: &quot;Formal&quot;, r: &quot;Substantivo: significa «a razão».&quot; },
+            { s: &quot;Sempre existe um ____ por trás de um sorriso.&quot;, a: &quot;porquê&quot;, c: &quot;Reflexão&quot;, r: &quot;Substantivo precedido de «um».&quot; },
+            { s: &quot;Fiquei sem saber o ____ da discussão.&quot;, a: &quot;porquê&quot;, c: &quot;Social&quot;, r: &quot;Substantivo: equivale a «o motivo».&quot; },
+            { s: &quot;Diga-me ao menos um ____ para eu acreditar.&quot;, a: &quot;porquê&quot;, c: &quot;Diálogo&quot;, r: &quot;Substantivo antecedido por «um».&quot; },
+            { s: &quot;O ____ desse erro ainda está sendo analisado.&quot;, a: &quot;porquê&quot;, c: &quot;Trabalho&quot;, r: &quot;Substantivo no início da frase.&quot; },
+            { s: &quot;Todo cientista busca o ____ das coisas.&quot;, a: &quot;porquê&quot;, c: &quot;Ciência&quot;, r: &quot;Substantivo: significa «a causa».&quot; },
+            { s: &quot;Nunca soubemos o real ____ daquela briga.&quot;, a: &quot;porquê&quot;, c: &quot;Família&quot;, r: &quot;Substantivo acompanhado de adjetivo.&quot; },
+            { s: &quot;Há um ____ muito simples para isso funcionar.&quot;, a: &quot;porquê&quot;, c: &quot;Tecnologia&quot;, r: &quot;Substantivo precedido de «um».&quot; },
+            { s: &quot;Ela nunca revelou o ____ do seu silêncio.&quot;, a: &quot;porquê&quot;, c: &quot;Romance&quot;, r: &quot;Substantivo: equivale a «a razão».&quot; },
+            { s: &quot;Criança sempre pergunta o ____ de tudo.&quot;, a: &quot;porquê&quot;, c: &quot;Família&quot;, r: &quot;Substantivo antecedido por «o».&quot; },
+            { s: &quot;Qual é o ____ de você estar tão nervoso?&quot;, a: &quot;porquê&quot;, c: &quot;Cotidiano&quot;, r: &quot;Substantivo: equivale a «qual é o motivo».&quot; },
+            { s: &quot;Não encontro nenhum ____ para desistir agora.&quot;, a: &quot;porquê&quot;, c: &quot;Motivação&quot;, r: &quot;Substantivo antecedido de «nenhum».&quot; },
+            { s: &quot;A diretoria exigiu o ____ da queda nas vendas.&quot;, a: &quot;porquê&quot;, c: &quot;Negócios&quot;, r: &quot;Substantivo antecedido por «o».&quot; },
+            { s: &quot;Esse é o ____ de eu acordar cedo todo dia.&quot;, a: &quot;porquê&quot;, c: &quot;Vida&quot;, r: &quot;Substantivo: significa «o motivo».&quot; },
+            { s: &quot;Ninguém compreendeu o ____ daquela reação.&quot;, a: &quot;porquê&quot;, c: &quot;Social&quot;, r: &quot;Substantivo antecedido por «o».&quot; },
+            { s: &quot;Meu filho tem um ____ diferente para cada coisa.&quot;, a: &quot;porquê&quot;, c: &quot;Família&quot;, r: &quot;Substantivo antecedido por «um».&quot; },
+            { s: &quot;Às vezes o ____ só aparece com o tempo.&quot;, a: &quot;porquê&quot;, c: &quot;Reflexão&quot;, r: &quot;Substantivo antecedido por «o».&quot; },
+            { s: &quot;Não vejo um ____ válido para cancelar o evento.&quot;, a: &quot;porquê&quot;, c: &quot;Trabalho&quot;, r: &quot;Substantivo antecedido por «um».&quot; },
+            { s: &quot;O ____ dessa mudança será explicado amanhã.&quot;, a: &quot;porquê&quot;, c: &quot;Empresa&quot;, r: &quot;Substantivo antecedido por «o».&quot; },
+            { s: &quot;Eis o ____ de eu confiar tanto em você.&quot;, a: &quot;porquê&quot;, c: &quot;Amizade&quot;, r: &quot;Substantivo: equivale a «o motivo».&quot; }
+        ];
+
+        // --- ESTADO DO JOGO ---
+        const maxLives = 5;
+        let lives = maxLives;
+        let score = 0;
+        let streak = 0;
+        let correctCount = 0;
+        let currentIndex = 0;
+        let gameMode = 'blocks'; // 'blocks' ou 'shuffled'
+        let activeQuestions = [];
+        let isAnswered = false;
+        let soundEnabled = true;
+        let pendingRestartFromError = false;
+        let highScore = Number(localStorage.getItem('porques_recorde') || 0);
+
+        // --- ÁUDIO SINTÉTICO (WEB AUDIO API) ---
+        let audioCtx = null;
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.11);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.26);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                }
+            } catch (e) {
+                // Ignora erro caso áudio esteja bloqueado
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+        }
+
+        // --- EMBARALHAMENTO ROBUSTO ---
+        function fisherYates(arr) {
+            const copy = [...arr];
+            for (let pass = 0; pass &lt; 3; pass++) {
+                for (let i = copy.length - 1; i &gt; 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+            }
+            return copy;
+        }
+
+        function buildShuffledDeck() {
+            const byType = {
+                'por que': fisherYates(questions.filter(q =&gt; q.a === 'por que')),
+                'porque': fisherYates(questions.filter(q =&gt; q.a === 'porque')),
+                'por quê': fisherYates(questions.filter(q =&gt; q.a === 'por quê')),
+                'porquê': fisherYates(questions.filter(q =&gt; q.a === 'porquê'))
+            };
+            const result = [];
+            let lastType = null;
+
+            while (result.length &lt; questions.length) {
+                const available = Object.keys(byType).filter(t =&gt; byType[t].length &gt; 0);
+                let pool = available.filter(t =&gt; t !== lastType);
+                if (pool.length === 0) pool = available;
+                const picked = pool[Math.floor(Math.random() * pool.length)];
+                result.push(byType[picked].pop());
+                lastType = picked;
+            }
+            return result;
+        }
+
+        function buildBlocksDeck() {
+            const b1 = fisherYates(questions.slice(0, 25));
+            const b2 = fisherYates(questions.slice(25, 50));
+            const b3 = fisherYates(questions.slice(50, 75));
+            const b4 = fisherYates(questions.slice(75, 100));
+            return [...b1, ...b2, ...b3, ...b4];
+        }
+
+        // --- NAVEGAÇÃO ENTRE TELAS ---
+        function showScreen(screenId) {
+            ['startScreen', 'gameScreen', 'endScreen'].forEach(id =&gt; {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden', 'apple-exit');
+                    el.classList.add('apple-enter');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('apple-enter');
+                }
+            });
+            document.getElementById('homeBtn').classList.toggle('hidden', screenId === 'startScreen');
+        }
+
+        function returnToMenu() {
+            closeFeedbackModal();
+            closeRulesModal();
+            document.getElementById('startRecordDisplay').textContent = highScore;
+            showScreen('startScreen');
+        }
+
+        // --- INÍCIO DO JOGO ---
+        function startGame(mode = 'blocks') {
+            gameMode = mode;
+            lives = maxLives;
+            score = 0;
+            streak = 0;
+            correctCount = 0;
+            currentIndex = 0;
+            isAnswered = false;
+            pendingRestartFromError = false;
+
+            activeQuestions = mode === 'shuffled' ? buildShuffledDeck() : buildBlocksDeck();
+
+            closeFeedbackModal();
+            updateHUD();
+            showScreen('gameScreen');
+            renderQuestion();
+        }
+
+        // --- RENDERIZAÇÃO DA QUESTÃO ---
+        function renderQuestion() {
+            const q = activeQuestions[currentIndex];
+            isAnswered = false;
+
+            const sentenceHTML = q.s.replace(
+                '____',
+                '&lt;span class=&quot;inline-block min-w-[84px] border-b border-zinc-500 text-zinc-500 mx-1 px-2&quot;&gt;____&lt;/span&gt;'
+            );
+            document.getElementById('sentenceDisplay').innerHTML = sentenceHTML;
+            document.getElementById('categoryBadge').textContent = q.c;
+            document.getElementById('questionCounter').textContent = `Questão ${currentIndex + 1} de ${activeQuestions.length}`;
+
+            const pct = Math.round((currentIndex / activeQuestions.length) * 100);
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressPercent').textContent = `${pct}%`;
+
+            updateStageBadge();
+
+            document.querySelectorAll('.option-btn').forEach(btn =&gt; {
+                btn.disabled = false;
+                btn.className = 'option-btn apple-btn relative bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] text-zinc-100 font-medium text-base sm:text-lg py-4 sm:py-5 rounded-xl';
+            });
+        }
+
+        function updateStageBadge() {
+            const badge = document.getElementById('stageBadge');
+            if (gameMode === 'shuffled') {
+                badge.textContent = 'Modo Misto';
+                badge.className = 'text-zinc-300';
+                return;
+            }
+            badge.className = 'text-zinc-500';
+            if (currentIndex &lt; 25) badge.textContent = 'Módulo 1/4: por que';
+            else if (currentIndex &lt; 50) badge.textContent = 'Módulo 2/4: porque';
+            else if (currentIndex &lt; 75) badge.textContent = 'Módulo 3/4: por quê';
+            else badge.textContent = 'Módulo 4/4: porquê';
+        }
+
+        function updateHUD() {
+            const livesEl = document.getElementById('livesDisplay');
+            let sticksHTML = '';
+            for (let i = 0; i &lt; maxLives; i++) {
+                const colorClass = i &lt; lives ? 'bg-emerald-500/90' : 'bg-red-500/70';
+                sticksHTML += `&lt;span class=&quot;w-4 h-1 rounded-full ${colorClass} transition-colors duration-300&quot;&gt;&lt;/span&gt;`;
+            }
+            livesEl.innerHTML = sticksHTML;
+            livesEl.setAttribute('aria-label', `${lives} de ${maxLives} vidas`);
+
+            document.getElementById('streakDisplay').textContent = streak;
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('recordDisplay').textContent = highScore;
+            document.getElementById('startRecordDisplay').textContent = highScore;
+        }
+
+        // --- VERIFICAÇÃO DA RESPOSTA ---
+        function checkAnswer(selected, btnEl) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuestions[currentIndex];
+            const isCorrect = selected === q.a;
+            const buttons = document.querySelectorAll('.option-btn');
+
+            buttons.forEach(b =&gt; b.disabled = true);
+
+            const statusPill = document.getElementById('feedbackStatusPill');
+            const titleEl = document.getElementById('feedbackTitle');
+            const textEl = document.getElementById('feedbackText');
+            const nextBtn = document.getElementById('nextBtn');
+            const continueBtn = document.getElementById('continueShuffledBtn');
+
+            pendingRestartFromError = false;
+            continueBtn.classList.add('hidden');
+
+            if (isCorrect) {
+                playTone('correct');
+                correctCount++;
+                streak++;
+                score += 10 + Math.min(streak, 10) * 2;
+                if (score &gt; highScore) {
+                    highScore = score;
+                    localStorage.setItem('porques_recorde', String(highScore));
+                }
+
+                btnEl.classList.remove('bg-white/[0.02]', 'border-white/[0.08]');
+                btnEl.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-200');
+
+                statusPill.innerHTML = '&lt;span class=&quot;w-1.5 h-1.5 rounded-full bg-emerald-400&quot;&gt;&lt;/span&gt;&lt;span class=&quot;text-emerald-400&quot;&gt;Resposta Correta&lt;/span&gt;';
+                titleEl.textContent = q.a;
+                textEl.textContent = q.r;
+                nextBtn.textContent = currentIndex + 1 &gt;= activeQuestions.length ? 'Concluir Avaliação' : 'Prosseguir';
+            } else {
+                playTone('wrong');
+                streak = 0;
+                lives = Math.max(0, lives - 1);
+
+                btnEl.classList.remove('bg-white/[0.02]', 'border-white/[0.08]');
+                btnEl.classList.add('bg-red-500/15', 'border-red-500/40', 'text-red-200', 'animate-shake');
+
+                buttons.forEach(b =&gt; {
+                    if (b.textContent.trim().endsWith(q.a)) {
+                        b.classList.add('border-emerald-500/40', 'text-emerald-200');
+                    }
+                });
+
+                statusPill.innerHTML = '&lt;span class=&quot;w-1.5 h-1.5 rounded-full bg-red-400&quot;&gt;&lt;/span&gt;&lt;span class=&quot;text-red-400&quot;&gt;Resposta Incorreta&lt;/span&gt;';
+                titleEl.textContent = `Correto: ${q.a}`;
+                textEl.textContent = q.r;
+
+                if (lives === 0) {
+                    nextBtn.textContent = 'Ver Resultado';
+                } else if (gameMode === 'shuffled') {
+                    pendingRestartFromError = true;
+                    nextBtn.textContent = 'Recomeçar do Módulo 1';
+                    continueBtn.classList.remove('hidden');
+                } else {
+                    nextBtn.textContent = 'Prosseguir';
+                }
+            }
+
+            updateHUD();
+            openFeedbackModal();
+        }
+
+        // --- MODAIS ---
+        function openFeedbackModal() {
+            const modal = document.getElementById('feedbackModal');
+            modal.classList.remove('hidden');
+            setTimeout(() =&gt; document.getElementById('nextBtn').focus(), 40);
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').classList.add('hidden');
+        }
+
+        function openRulesModal() {
+            document.getElementById('rulesModal').classList.remove('hidden');
+        }
+
+        function closeRulesModal() {
+            document.getElementById('rulesModal').classList.add('hidden');
+        }
+
+        // --- AVANÇAR / CONTINUAR ---
+        function nextQuestion() {
+            closeFeedbackModal();
+
+            if (lives === 0) {
+                endGame(false);
+                return;
+            }
+
+            if (pendingRestartFromError) {
+                startGame('blocks');
+                return;
+            }
+
+            currentIndex++;
+            if (currentIndex &gt;= activeQuestions.length) {
+                endGame(true);
+            } else {
+                renderQuestion();
+            }
+        }
+
+        function continueShuffled() {
+            pendingRestartFromError = false;
+            closeFeedbackModal();
+            currentIndex++;
+            if (currentIndex &gt;= activeQuestions.length) {
+                endGame(true);
+            } else {
+                renderQuestion();
+            }
+        }
+
+        // --- TELA FINAL ---
+        function endGame(completed) {
+            const totalAnswered = Math.max(1, completed ? activeQuestions.length : currentIndex + 1);
+            const accuracy = Math.round((correctCount / totalAnswered) * 100);
+
+            document.getElementById('progressBar').style.width = completed ? '100%' : `${Math.round((currentIndex / activeQuestions.length) * 100)}%`;
+            document.getElementById('endOverline').textContent = completed ? 'Avaliação Concluída' : 'Tentativas Esgotadas';
+            document.getElementById('endTitle').textContent = completed
+                ? (gameMode === 'blocks' ? 'Módulos Concluídos' : 'Excelência Ortográfica')
+                : 'Sessão Encerrada';
+            document.getElementById('endSubtitle').textContent = completed
+                ? (gameMode === 'blocks'
+                    ? 'Você finalizou os quatro módulos de vinte e cinco questões. Avance para o Modo Misto para testar seu domínio sem ordem fixa.'
+                    : 'Você concluiu as cem questões embaralhadas. Deseja iniciar uma nova rodada mista?')
+                : 'As cinco vidas foram utilizadas. Reinicie pelos módulos para consolidar cada regra com tranquilidade.';
+
+            document.getElementById('endCorrect').textContent = `${correctCount}/${activeQuestions.length}`;
+            document.getElementById('endAccuracy').textContent = `${accuracy}%`;
+            document.getElementById('endScore').textContent = score;
+
+            const primaryBtn = document.getElementById('endPrimaryBtn');
+            if (completed &amp;&amp; gameMode === 'blocks') {
+                primaryBtn.textContent = 'Avançar para Modo Misto';
+                primaryBtn.onclick = () =&gt; startGame('shuffled');
+            } else if (completed) {
+                primaryBtn.textContent = 'Nova Rodada Mista';
+                primaryBtn.onclick = () =&gt; startGame('shuffled');
+            } else {
+                primaryBtn.textContent = 'Reiniciar Módulo 1';
+                primaryBtn.onclick = () =&gt; startGame('blocks');
+            }
+
+            showScreen('endScreen');
+        }
+
+        // --- ATALHOS DE TECLADO ---
+        document.addEventListener('keydown', (e) =&gt; {
+            const gameVisible = !document.getElementById('gameScreen').classList.contains('hidden');
+            const feedbackVisible = !document.getElementById('feedbackModal').classList.contains('hidden');
+            const rulesVisible = !document.getElementById('rulesModal').classList.contains('hidden');
+
+            if (e.key === 'Escape' &amp;&amp; rulesVisible) {
+                closeRulesModal();
+                return;
+            }
+
+            if (feedbackVisible &amp;&amp; (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                nextQuestion();
+                return;
+            }
+
+            if (gameVisible &amp;&amp; !isAnswered &amp;&amp; !rulesVisible) {
+                const map = { '1': 0, '2': 1, '3': 2, '4': 3 };
+                if (map[e.key] !== undefined) {
+                    const btns = document.querySelectorAll('.option-btn');
+                    if (btns[map[e.key]]) btns[map[e.key]].click();
+                }
+            }
+        });
+
+        // Inicialização
+        document.getElementById('startRecordDisplay').textContent = highScore;
+        updateHUD();
+    &lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre>
+</body>
+</html>
