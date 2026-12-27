@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Os Quatro Porquês — Avaliação Ortográfica</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "SF Pro Text", "Helvetica Neue", Helvetica, Arial, sans-serif;
+            background-color: #09090b;
+            background-image:
+                radial-gradient(ellipse 55% 40% at 50% -10%, rgba(255, 255, 255, 0.055), transparent 72%);
+            min-height: 100vh;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+            text-rendering: optimizeLegibility;
+            letter-spacing: -0.011em;
+        }
+
+        /* Textura analógica quase imperceptível */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.018;
+            background-image: radial-gradient(rgba(255, 255, 255, 0.85) 0.5px, transparent 0.5px);
+            background-size: 20px 20px;
+        }
+
+        h1, h2, h3 {
+            text-wrap: balance;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        @keyframes fadeUp {
+            0% { transform: translateY(8px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
+        }
+        .animate-pop {
+            animation: fadeUp 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes appleScreenExit {
+            0% { transform: scale(1); opacity: 1; }
+            100% { transform: scale(0.985); opacity: 0; }
+        }
+        @keyframes appleScreenEnter {
+            0% { transform: scale(1.012) translateY(8px); opacity: 0; }
+            100% { transform: scale(1) translateY(0); opacity: 1; }
+        }
+        .apple-exit {
+            animation: appleScreenExit 0.2s cubic-bezier(0.32, 0.72, 0, 1) forwards;
+            pointer-events: none;
+        }
+        .apple-enter {
+            animation: appleScreenEnter 0.38s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25%, 75% { transform: translateX(-4px); }
+            50% { transform: translateX(4px); }
+        }
+        .animate-shake {
+            animation: shake 0.28s ease-in-out;
+        }
+
+        .apple-btn {
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .apple-btn:active:not(:disabled) {
+            transform: scale(0.985);
+        }
+
+        .ios-glass {
+            background: rgba(12, 12, 14, 0.94);
+            backdrop-filter: blur(28px);
+            -webkit-backdrop-filter: blur(28px);
+            box-shadow:
+                0 0 0 1px rgba(255, 255, 255, 0.06),
+                0 40px 100px -30px rgba(0, 0, 0, 0.9);
+        }
+
+        .apple-blue-btn {
+            background: #f4f4f5;
+            color: #09090b;
+            box-shadow: 0 1px 0 0 rgba(255, 255, 255, 0.5) inset;
+        }
+        .apple-blue-btn:hover {
+            background: #ffffff;
+        }
+    </style>
+</head>
+<body class="text-zinc-100 flex items-center justify-center p-4 sm:p-6">
+
+    <!-- Container Principal Minimalista -->
+    <div class="relative z-10 w-full max-w-2xl ios-glass rounded-2xl overflow-hidden flex flex-col">
+
+        <!-- Cabeçalho Minimalista -->
+        <header class="border-b border-white/[0.06] px-6 py-4 sm:px-8 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+                <div class="w-7 h-7 rounded-md bg-white/[0.05] border border-white/[0.08] flex items-center justify-center text-zinc-200">
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                    </svg>
+                </div>
+                <span class="font-medium text-xs sm:text-sm text-zinc-300 tracking-tight">Língua Portuguesa</span>
+            </div>
+
+            <!-- Ações -->
+            <div class="flex items-center gap-2">
+                <button id="homeBtn" onclick="returnToMenu()" title="Retornar ao Menu Inicial" class="hidden apple-btn text-zinc-400 hover:text-zinc-100 px-2.5 py-1.5 rounded-md font-medium text-xs transition">
+                    Início
+                </button>
+                <button id="soundToggleBtn" onclick="toggleSound()" title="Ativar ou Desativar Áudio" class="apple-btn w-8 h-8 rounded-md hover:bg-white/[0.06] text-zinc-400 hover:text-zinc-100 flex items-center justify-center">
+                    <svg id="soundOnIcon" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                    </svg>
+                    <svg id="soundOffIcon" class="w-4 h-4 hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                    </svg>
+                </button>
+                <button onclick="openRulesModal()" class="apple-btn text-zinc-400 hover:text-zinc-100 px-2.5 py-1.5 rounded-md font-medium text-xs transition">
+                    Compêndio
+                </button>
+            </div>
+        </header>
+
+        <!-- Área de Conteúdo Dinâmico -->
+        <main class="p-7 sm:p-12 flex-1 flex flex-col justify-center">
+
+            <!-- TELA 1: INÍCIO -->
+            <section id="startScreen" class="text-center animate-pop py-6 sm:py-8">
+                <p class="text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-500 mb-5">
+                    Avaliação Ortográfica
+                </p>
+                <h1 class="text-4xl sm:text-5xl font-medium tracking-[-0.04em] text-zinc-100 mb-5">
+                    Os Quatro Porquês
+                </h1>
+                <p class="text-zinc-400 text-sm sm:text-[15px] leading-relaxed max-w-md mx-auto mb-10 font-normal">
+                    Cem enunciados cotidianos para aperfeiçoar o domínio da norma culta, divididos em quatro módulos de vinte e cinco questões.
+                </p>
+
+                <!-- Recorde Discreto -->
+                <div class="inline-flex items-center gap-2 text-zinc-500 text-xs mb-10 tracking-wide">
+                    <span>Melhor pontuação</span>
+                    <span class="text-zinc-700">·</span>
+                    <strong id="startRecordDisplay" class="text-zinc-200 font-medium tabular-nums">0</strong>
+                    <span>pts</span>
+                </div>
+
+                <!-- Guia minimalista das 4 formas -->
+                <div class="flex flex-wrap justify-center items-center gap-x-5 gap-y-2 mb-12 text-xs text-zinc-500 font-medium tracking-wide">
+                    <span>por que</span>
+                    <span class="text-zinc-800">/</span>
+                    <span>por quê</span>
+                    <span class="text-zinc-800">/</span>
+                    <span>porque</span>
+                    <span class="text-zinc-800">/</span>
+                    <span>porquê</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-3 max-w-md mx-auto">
+                    <button onclick="startGame('blocks')" class="apple-btn apple-blue-btn font-medium text-sm px-8 py-3.5 rounded-lg flex-1">
+                        Iniciar Módulos
+                    </button>
+                    <button onclick="startGame('shuffled')" class="apple-btn bg-transparent hover:bg-white/[0.04] text-zinc-200 font-medium text-sm px-8 py-3.5 rounded-lg flex-1 border border-white/[0.12]">
+                        Modo Misto
+                    </button>
+                </div>
+            </section>
+
+            <!-- TELA 2: JOGO ATIVO -->
+            <section id="gameScreen" class="hidden flex-col gap-8">
+                <!-- HUD Linear -->
+                <div class="flex items-center justify-between border-b border-white/[0.06] pb-4 text-center sm:text-left">
+                    <div class="flex flex-col gap-1.5">
+                        <span class="text-[10px] uppercase tracking-[0.16em] text-zinc-500 font-medium">Vidas</span>
+                        <div id="livesDisplay" class="flex items-center gap-1.5 h-3.5" aria-label="5 de 5 vidas">
+                            <span class="w-4 h-1 rounded-full bg-emerald-500/90 transition-colors duration-300"></span>
+                            <span class="w-4 h-1 rounded-full bg-emerald-500/90 transition-colors duration-300"></span>
+                            <span class="w-4 h-1 rounded-full bg-emerald-500/90 transition-colors duration-300"></span>
+                            <span class="w-4 h-1 rounded-full bg-emerald-500/90 transition-colors duration-300"></span>
+                            <span class="w-4 h-1 rounded-full bg-emerald-500/90 transition-colors duration-300"></span>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-6 sm:gap-8">
+                        <div class="flex flex-col">
+                            <span class="text-[10px] uppercase tracking-[0.16em] text-zinc-500 font-medium">Sequência</span>
+                            <span id="streakDisplay" class="text-sm font-medium text-zinc-100 tabular-nums mt-0.5">0</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-[10px] uppercase tracking-[0.16em] text-zinc-500 font-medium">Pontos</span>
+                            <span id="scoreDisplay" class="text-sm font-medium text-zinc-100 tabular-nums mt-0.5">0</span>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-[10px] uppercase tracking-[0.16em] text-zinc-500 font-medium">Recorde</span>
+                            <span id="recordDisplay" class="text-sm font-medium text-zinc-400 tabular-nums mt-0.5">0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Barra de Progresso Fina -->
+                <div class="w-full">
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-zinc-500 mb-2.5">
+                        <div class="flex items-center gap-2.5">
+                            <span id="questionCounter" class="tabular-nums text-zinc-300">Questão 1 de 100</span>
+                            <span class="text-zinc-700">·</span>
+                            <span id="stageBadge" class="text-zinc-500">Módulo 1/4: por que</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span id="categoryBadge" class="uppercase tracking-[0.12em] text-[10px] text-zinc-500">Cotidiano</span>
+                            <span class="text-zinc-700">·</span>
+                            <span id="progressPercent" class="tabular-nums text-zinc-400">0%</span>
+                        </div>
+                    </div>
+                    <div class="w-full h-[2px] bg-white/[0.06] rounded-full overflow-hidden">
+                        <div id="progressBar" class="h-full bg-zinc-200 transition-all duration-500 ease-out" style="width: 0%;"></div>
+                    </div>
+                </div>
+
+                <!-- Frase da Questão -->
+                <div id="questionCard" class="py-10 sm:py-12 px-2 text-center min-h-[156px] flex flex-col items-center justify-center">
+                    <p id="sentenceDisplay" class="text-xl sm:text-[26px] font-normal text-zinc-100 leading-[1.55] tracking-[-0.02em]">
+                        <!-- Frase injetada via JS -->
+                    </p>
+                </div>
+
+                <!-- Grid de 4 Opções -->
+                <div id="optionsGrid" class="grid grid-cols-2 gap-3">
+                    <button onclick="checkAnswer('por que', this)" class="option-btn apple-btn relative bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] text-zinc-100 font-medium text-base sm:text-lg py-4 sm:py-5 rounded-xl">
+                        <span class="hidden sm:inline-flex items-center justify-center absolute top-2.5 left-3 text-[10px] font-normal text-zinc-600 tabular-nums">1</span>
+                        por que
+                    </button>
+                    <button onclick="checkAnswer('por quê', this)" class="option-btn apple-btn relative bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] text-zinc-100 font-medium text-base sm:text-lg py-4 sm:py-5 rounded-xl">
+                        <span class="hidden sm:inline-flex items-center justify-center absolute top-2.5 left-3 text-[10px] font-normal text-zinc-600 tabular-nums">2</span>
+                        por quê
+                    </button>
+                    <button onclick="checkAnswer('porque', this)" class="option-btn apple-btn relative bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] text-zinc-100 font-medium text-base sm:text-lg py-4 sm:py-5 rounded-xl">
+                        <span class="hidden sm:inline-flex items-center justify-center absolute top-2.5 left-3 text-[10px] font-normal text-zinc-600 tabular-nums">3</span>
+                        porque
+                    </button>
+                    <button onclick="checkAnswer('porquê', this)" class="option-btn apple-btn relative bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] text-zinc-100 font-medium text-base sm:text-lg py-4 sm:py-5 rounded-xl">
+                        <span class="hidden sm:inline-flex items-center justify-center absolute top-2.5 left-3 text-[10px] font-normal text-zinc-600 tabular-nums">4</span>
+                        porquê
+                    </button>
+                </div>
+
+                <p class="hidden sm:block text-center text-[11px] text-zinc-600 -mt-3 tracking-wide">
+                    Teclas 1–4 para responder · Enter para prosseguir
+                </p>
+            </section>
+
+            <!-- TELA 3: RESUMO FINAL -->
+            <section id="endScreen" class="hidden text-center py-6 sm:py-8">
+                <p id="endOverline" class="text-[11px] font-medium uppercase tracking-[0.22em] text-zinc-500 mb-4">
+                    Avaliação Concluída
+                </p>
+                <h2 id="endTitle" class="text-3xl sm:text-4xl font-medium tracking-[-0.03em] text-zinc-100 mb-3">
+                    Desempenho Registrado
+                </h2>
+                <p id="endSubtitle" class="text-zinc-400 text-sm max-w-md mx-auto mb-10 leading-relaxed">
+                    Confira a síntese da sua sessão abaixo.
+                </p>
+
+                <div class="grid grid-cols-3 gap-4 border-y border-white/[0.06] py-6 mb-10 max-w-md mx-auto">
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1">Acertos</span>
+                        <span id="endCorrect" class="text-xl font-medium text-zinc-100 tabular-nums">0/100</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1">Precisão</span>
+                        <span id="endAccuracy" class="text-xl font-medium text-zinc-100 tabular-nums">0%</span>
+                    </div>
+                    <div>
+                        <span class="block text-[10px] uppercase tracking-[0.16em] text-zinc-500 mb-1">Pontuação</span>
+                        <span id="endScore" class="text-xl font-medium text-zinc-100 tabular-nums">0</span>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-3 max-w-md mx-auto">
+                    <button id="endPrimaryBtn" onclick="startGame('shuffled')" class="apple-btn apple-blue-btn font-medium text-sm px-8 py-3.5 rounded-lg flex-1">
+                        Avançar para Modo Misto
+                    </button>
+                    <button onclick="returnToMenu()" class="apple-btn bg-transparent hover:bg-white/[0.04] text-zinc-200 font-medium text-sm px-8 py-3.5 rounded-lg flex-1 border border-white/[0.12]">
+                        Retornar ao Início
+                    </button>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- MODAL CENTRAL DE EXPLICAÇÃO (FEEDBACK) -->
+    <div id="feedbackModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="ios-glass w-full max-w-md rounded-2xl p-7 sm:p-8 text-center animate-pop" role="dialog" aria-modal="true" aria-live="polite">
+            <div id="feedbackStatusPill" class="inline-flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.18em] mb-4">
+                <!-- Status injetado via JS -->
+            </div>
+            <h3 id="feedbackTitle" class="text-xl sm:text-2xl font-medium tracking-[-0.02em] text-zinc-100 mb-3">
+                <!-- Título -->
+            </h3>
+            <p id="feedbackText" class="text-zinc-400 text-sm leading-relaxed mb-7">
+                <!-- Explicação -->
+            </p>
+            <div class="flex flex-col gap-2.5">
+                <button id="nextBtn" onclick="nextQuestion()" class="apple-btn apple-blue-btn w-full font-medium text-sm py-3.5 rounded-lg">
+                    Prosseguir
+                </button>
+                <button id="continueShuffledBtn" onclick="continueShuffled()" class="hidden apple-btn bg-transparent hover:bg-white/[0.05] text-zinc-300 font-medium text-sm py-3 rounded-lg border border-white/[0.12]">
+                    Continuar mesmo assim
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL COMPÊNDIO (REGRAS FORMAIS) -->
+    <div id="rulesModal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-md">
+        <div class="ios-glass w-full max-w-lg rounded-2xl p-7 sm:p-8 animate-pop max-h-[85vh] overflow-y-auto" role="dialog" aria-modal="true">
+            <div class="flex items-center justify-between border-b border-white/[0.06] pb-4 mb-6">
+                <h2 class="text-lg font-medium tracking-[-0.02em] text-zinc-100">Compêndio Ortográfico</h2>
+                <button onclick="closeRulesModal()" class="apple-btn text-zinc-500 hover:text-zinc-100 text-sm px-2 py-1">Fechar</button>
+            </div>
+
+            <div class="space-y-5 text-sm">
+                <div class="border-b border-white/[0.05] pb-4">
+                    <div class="flex items-baseline justify-between mb-1">
+                        <span class="font-medium text-zinc-100">por que</span>
+                        <span class="text-[11px] uppercase tracking-[0.12em] text-zinc-500">Separado e sem acento</span>
+                    </div>
+                    <p class="text-zinc-400 leading-relaxed">
+                        Emprega-se em interrogações diretas ou indiretas (equivalendo a <em>por qual razão</em>) e quando corresponde a <em>pelo qual</em> ou suas flexões.
+                    </p>
+                    <p class="text-zinc-500 text-xs mt-2 italic">Ex.: Por que o relatório ainda não foi concluído?</p>
+                </div>
+
+                <div class="border-b border-white/[0.05] pb-4">
+                    <div class="flex items-baseline justify-between mb-1">
+                        <span class="font-medium text-zinc-100">por quê</span>
+                        <span class="text-[11px] uppercase tracking-[0.12em] text-zinc-500">Separado e com acento</span>
+                    </div>
+                    <p class="text-zinc-400 leading-relaxed">
+                        Utiliza-se exclusivamente no término de frases ou imediatamente antes de sinal de pontuação (ponto final, interrogação, reticências ou vírgula).
+                    </p>
+                    <p class="text-zinc-500 text-xs mt-2 italic">Ex.: A reunião foi adiada e ninguém informou por quê.</p>
+                </div>
+
+                <div class="border-b border-white/[0.05] pb-4">
+                    <div class="flex items-baseline justify-between mb-1">
+                        <span class="font-medium text-zinc-100">porque</span>
+                        <span class="text-[11px] uppercase tracking-[0.12em] text-zinc-500">Junto e sem acento</span>
+                    </div>
+                    <p class="text-zinc-400 leading-relaxed">
+                        Atua como conjunção causal ou explicativa, podendo ser substituído por <em>pois</em>, <em>visto que</em> ou <em>uma vez que</em>.
+                    </p>
+                    <p class="text-zinc-500 text-xs mt-2 italic">Ex.: O prazo foi prorrogado porque houve imprevisto técnico.</p>
+                </div>
+
+                <div>
+                    <div class="flex items-baseline justify-between mb-1">
+                        <span class="font-medium text-zinc-100">porquê</span>
+                        <span class="text-[11px] uppercase tracking-[0.12em] text-zinc-500">Junto e com acento</span>
+                    </div>
+                    <p class="text-zinc-400 leading-relaxed">
+                        Funciona como substantivo, sinônimo de <em>motivo</em> ou <em>razão</em>. Geralmente vem antecedido por artigo, pronome ou numeral.
+                    </p>
+                    <p class="text-zinc-500 text-xs mt-2 italic">Ex.: Desejamos compreender o porquê dessa decisão.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- BANCO DE 100 FRASES COTIDIANAS (25 de cada tipo) ---
+        const questions = [
+            // BLOCO 1: POR QUE (25)
+            { s: "____ você não respondeu minha mensagem ontem?", a: "por que", c: "WhatsApp", r: "Emprega-se em perguntas diretas, equivalendo a «por qual motivo»." },
+            { s: "Não entendi ____ ele saiu da reunião sem falar nada.", a: "por que", c: "Trabalho", r: "Interrogação indireta: equivale a «por qual razão»." },
+            { s: "____ o ônibus está demorando tanto hoje?", a: "por que", c: "Cotidiano", r: "Início de frase interrogativa direta." },
+            { s: "Os caminhos ____ passei me ensinaram muito.", a: "por que", c: "Reflexão", r: "Equivale a «pelos quais»." },
+            { s: "Queria saber ____ a internet caiu de novo.", a: "por que", c: "Tecnologia", r: "Equivale a «por qual razão» em pergunta indireta." },
+            { s: "____ você não vai à festa no sábado?", a: "por que", c: "Social", r: "Pergunta direta: equivale a «por qual motivo»." },
+            { s: "Essa é a razão ____ decidi mudar de cidade.", a: "por que", c: "Vida", r: "Equivale a «pela qual»." },
+            { s: "____ o café acabou tão rápido?", a: "por que", c: "Casa", r: "Pergunta direta no início da frase." },
+            { s: "Ninguém soube dizer ____ o voo atrasou.", a: "por que", c: "Viagem", r: "Pergunta indireta: equivale a «por qual motivo»." },
+            { s: "____ você acordou tão cedo em pleno domingo?", a: "por que", c: "Cotidiano", r: "Interrogação direta." },
+            { s: "A situação ____ estamos passando é passageira.", a: "por que", c: "Reflexão", r: "Equivale a «pela qual»." },
+            { s: "____ o cachorro está latindo sem parar?", a: "por que", c: "Casa", r: "Pergunta direta." },
+            { s: "Me conta ____ você ficou chateado comigo.", a: "por que", c: "WhatsApp", r: "Interrogação indireta: equivale a «por qual razão»." },
+            { s: "____ as coisas sempre somem quando a gente precisa?", a: "por que", c: "Humor", r: "Pergunta direta." },
+            { s: "Os motivos ____ briguei já não importam mais.", a: "por que", c: "Relacionamento", r: "Equivale a «pelos quais»." },
+            { s: "____ você desligou o ar-condicionado?", a: "por que", c: "Casa", r: "Pergunta direta." },
+            { s: "Quero entender ____ o preço subiu tanto.", a: "por que", c: "Economia", r: "Interrogação indireta." },
+            { s: "____ o filme acabou sem final?", a: "por que", c: "Cinema", r: "Pergunta direta." },
+            { s: "A rua ____ costumávamos andar foi reformada.", a: "por que", c: "Memória", r: "Equivale a «pela qual»." },
+            { s: "____ você não prova um pedaço do bolo?", a: "por que", c: "Casa", r: "Pergunta direta." },
+            { s: "Gostaria de saber ____ meu pedido foi cancelado.", a: "por que", c: "Compras", r: "Interrogação indireta." },
+            { s: "____ ninguém me avisou da mudança de horário?", a: "por que", c: "Trabalho", r: "Pergunta direta." },
+            { s: "O túnel ____ o trem passou era muito escuro.", a: "por que", c: "Viagem", r: "Equivale a «pelo qual»." },
+            { s: "____ você está rindo sozinho olhando pro celular?", a: "por que", c: "WhatsApp", r: "Pergunta direta." },
+            { s: "Ainda não descobri ____ o alarme não tocou.", a: "por que", c: "Cotidiano", r: "Interrogação indireta." },
+
+            // BLOCO 2: PORQUE (25)
+            { s: "Não fui ao trabalho hoje ____ acordei passando mal.", a: "porque", c: "Trabalho", r: "Conjunção causal: equivale a «pois» ou «visto que»." },
+            { s: "Estudei bastante ____ quero passar na prova.", a: "porque", c: "Estudos", r: "Conjunção explicativa/causal." },
+            { s: "Cheguei atrasado ____ o trânsito estava parado.", a: "porque", c: "Cotidiano", r: "Introduz a causa; equivale a «pois»." },
+            { s: "Leve um casaco ____ vai esfriar à noite.", a: "porque", c: "Clima", r: "Justificativa ou explicação." },
+            { s: "Desliguei o celular ____ precisava descansar.", a: "porque", c: "Bem-estar", r: "Conjunção causal." },
+            { s: "Não comprei o tênis ____ estava muito caro.", a: "porque", c: "Compras", r: "Apresenta a razão do fato anterior." },
+            { s: "Ela sorriu ____ recebeu uma ótima notícia.", a: "porque", c: "Social", r: "Equivale a «pois»." },
+            { s: "Beba água ____ está muito calor hoje.", a: "porque", c: "Saúde", r: "Conjunção explicativa." },
+            { s: "Fiquei em casa ____ começou a chover forte.", a: "porque", c: "Clima", r: "Conjunção causal." },
+            { s: "Ele não atendeu ____ estava em reunião.", a: "porque", c: "Trabalho", r: "Equivale a «pois»." },
+            { s: "Voltei mais cedo ____ estava cansado.", a: "porque", c: "Cotidiano", r: "Indica a causa." },
+            { s: "Guarde a comida na geladeira ____ pode estragar.", a: "porque", c: "Casa", r: "Conjunção explicativa." },
+            { s: "Não vi o jogo ____ fiquei sem energia em casa.", a: "porque", c: "Esporte", r: "Conjunção causal." },
+            { s: "Ela trouxe flores ____ era aniversário da mãe.", a: "porque", c: "Família", r: "Justifica a ação." },
+            { s: "Corra ____ o portão já vai fechar.", a: "porque", c: "Cotidiano", r: "Conjunção explicativa." },
+            { s: "Acho que vai chover ____ o céu está muito escuro.", a: "porque", c: "Clima", r: "Indica explicação/dedução." },
+            { s: "Não mandei áudio ____ estou sem voz.", a: "porque", c: "WhatsApp", r: "Conjunção causal." },
+            { s: "Troquei de operadora ____ o sinal vivia caindo.", a: "porque", c: "Tecnologia", r: "Equivale a «visto que»." },
+            { s: "Saí sem almoçar ____ estava sem fome.", a: "porque", c: "Cotidiano", r: "Conjunção causal." },
+            { s: "Economizei o ano todo ____ quero viajar nas férias.", a: "porque", c: "Viagem", r: "Indica explicação." },
+            { s: "Feche a janela ____ está entrando muito vento.", a: "porque", c: "Casa", r: "Conjunção explicativa." },
+            { s: "Perdi a hora ____ o celular descarregou.", a: "porque", c: "Cotidiano", r: "Conjunção causal." },
+            { s: "Não entrei na piscina ____ a água estava gelada.", a: "porque", c: "Lazer", r: "Equivale a «pois»." },
+            { s: "Ele ficou feliz ____ conseguiu o emprego.", a: "porque", c: "Trabalho", r: "Conjunção causal." },
+            { s: "Anota isso ____ você vai acabar esquecendo.", a: "porque", c: "Estudos", r: "Conjunção explicativa." },
+
+            // BLOCO 3: POR QUÊ (25)
+            { s: "Você não quer mais ir ao cinema, ____?", a: "por quê", c: "Lazer", r: "Final de frase antes de ponto de interrogação: leva acento." },
+            { s: "Ele saiu mais cedo e ninguém sabe ____.", a: "por quê", c: "Trabalho", r: "Final de frase antes do ponto final." },
+            { s: "Você parou de falar comigo. ____?", a: "por quê", c: "WhatsApp", r: "Isolado no fim da pergunta." },
+            { s: "Ela estava chorando, mas não me disse ____.", a: "por quê", c: "Social", r: "Final de oração antes de pontuação." },
+            { s: "O projeto foi cancelado e não explicaram ____.", a: "por quê", c: "Trabalho", r: "Final de frase: forma tônica acentuada." },
+            { s: "Vai mudar de curso? ____?", a: "por quê", c: "Estudos", r: "Antes de ponto de interrogação." },
+            { s: "Tudo acabou de repente, sem sabermos ____.", a: "por quê", c: "Reflexão", r: "Final de frase." },
+            { s: "Você apagou a mensagem ____?", a: "por quê", c: "WhatsApp", r: "Final de frase interrogativa." },
+            { s: "Eles brigaram de novo, mas eu não entendi ____.", a: "por quê", c: "Família", r: "Final de frase antes do ponto." },
+            { s: "Não vou comprar isso. — ____?", a: "por quê", c: "Compras", r: "Pergunta isolada antes da interrogação." },
+            { s: "Ele ficou muito bravo, e com razão... mas ____?", a: "por quê", c: "Cotidiano", r: "Antes do ponto de interrogação." },
+            { s: "O evento foi adiado, só não avisaram ____.", a: "por quê", c: "Social", r: "Final de frase." },
+            { s: "Você está olhando pra mim assim ____?", a: "por quê", c: "Humor", r: "Antes de pontuação final." },
+            { s: "Meu cartão foi recusado e não sei ____.", a: "por quê", c: "Finanças", r: "Final de frase." },
+            { s: "Hoje eu acordei meio triste, sem saber ____.", a: "por quê", c: "Sentimentos", r: "Final de frase." },
+            { s: "Vai embora tão cedo ____?", a: "por quê", c: "Festa", r: "Final de pergunta." },
+            { s: "A luz apagou do nada e ninguém viu ____.", a: "por quê", c: "Casa", r: "Final de frase." },
+            { s: "Ele desistiu da viagem, mas não contou ____.", a: "por quê", c: "Viagem", r: "Final de frase." },
+            { s: "Você mudou a senha do Wi-Fi ____?", a: "por quê", c: "Casa", r: "Final de frase interrogativa." },
+            { s: "A loja fechou as portas e ninguém sabe ____.", a: "por quê", c: "Comércio", r: "Final de frase." },
+            { s: "Vai desligar o computador ____?", a: "por quê", c: "Trabalho", r: "Final de frase interrogativa." },
+            { s: "O cachorro está escondido, mas não sei ____.", a: "por quê", c: "Pets", r: "Final de frase." },
+            { s: "Você está rindo disso ____?", a: "por quê", c: "Social", r: "Final de frase interrogativa." },
+            { s: "A reunião acabou rápido e nem disseram ____.", a: "por quê", c: "Trabalho", r: "Final de frase." },
+            { s: "Não quero mais falar sobre isso, e você sabe ____.", a: "por quê", c: "Diálogo", r: "Final de frase antes do ponto final." },
+
+            // BLOCO 4: PORQUÊ (25)
+            { s: "Quero entender o ____ de tanta confusão.", a: "porquê", c: "Cotidiano", r: "Substantivo antecedido por artigo «o»; equivale a «o motivo»." },
+            { s: "Não há um ____ para essa demora toda.", a: "porquê", c: "Trabalho", r: "Substantivo antecedido por artigo «um»." },
+            { s: "Cada atitude tem o seu ____.", a: "porquê", c: "Reflexão", r: "Substantivo precedido por «o seu»." },
+            { s: "Ele me deu um ____ convincente para faltar.", a: "porquê", c: "Escola", r: "Substantivo: equivale a «um motivo»." },
+            { s: "Você precisa saber o ____ das regras.", a: "porquê", c: "Estudos", r: "Substantivo antecedido por artigo definido." },
+            { s: "Explique-me o ____ da sua decisão.", a: "porquê", c: "Formal", r: "Substantivo: significa «a razão»." },
+            { s: "Sempre existe um ____ por trás de um sorriso.", a: "porquê", c: "Reflexão", r: "Substantivo precedido de «um»." },
+            { s: "Fiquei sem saber o ____ da discussão.", a: "porquê", c: "Social", r: "Substantivo: equivale a «o motivo»." },
+            { s: "Diga-me ao menos um ____ para eu acreditar.", a: "porquê", c: "Diálogo", r: "Substantivo antecedido por «um»." },
+            { s: "O ____ desse erro ainda está sendo analisado.", a: "porquê", c: "Trabalho", r: "Substantivo no início da frase." },
+            { s: "Todo cientista busca o ____ das coisas.", a: "porquê", c: "Ciência", r: "Substantivo: significa «a causa»." },
+            { s: "Nunca soubemos o real ____ daquela briga.", a: "porquê", c: "Família", r: "Substantivo acompanhado de adjetivo." },
+            { s: "Há um ____ muito simples para isso funcionar.", a: "porquê", c: "Tecnologia", r: "Substantivo precedido de «um»." },
+            { s: "Ela nunca revelou o ____ do seu silêncio.", a: "porquê", c: "Romance", r: "Substantivo: equivale a «a razão»." },
+            { s: "Criança sempre pergunta o ____ de tudo.", a: "porquê", c: "Família", r: "Substantivo antecedido por «o»." },
+            { s: "Qual é o ____ de você estar tão nervoso?", a: "porquê", c: "Cotidiano", r: "Substantivo: equivale a «qual é o motivo»." },
+            { s: "Não encontro nenhum ____ para desistir agora.", a: "porquê", c: "Motivação", r: "Substantivo antecedido de «nenhum»." },
+            { s: "A diretoria exigiu o ____ da queda nas vendas.", a: "porquê", c: "Negócios", r: "Substantivo antecedido por «o»." },
+            { s: "Esse é o ____ de eu acordar cedo todo dia.", a: "porquê", c: "Vida", r: "Substantivo: significa «o motivo»." },
+            { s: "Ninguém compreendeu o ____ daquela reação.", a: "porquê", c: "Social", r: "Substantivo antecedido por «o»." },
+            { s: "Meu filho tem um ____ diferente para cada coisa.", a: "porquê", c: "Família", r: "Substantivo antecedido por «um»." },
+            { s: "Às vezes o ____ só aparece com o tempo.", a: "porquê", c: "Reflexão", r: "Substantivo antecedido por «o»." },
+            { s: "Não vejo um ____ válido para cancelar o evento.", a: "porquê", c: "Trabalho", r: "Substantivo antecedido por «um»." },
+            { s: "O ____ dessa mudança será explicado amanhã.", a: "porquê", c: "Empresa", r: "Substantivo antecedido por «o»." },
+            { s: "Eis o ____ de eu confiar tanto em você.", a: "porquê", c: "Amizade", r: "Substantivo: equivale a «o motivo»." }
+        ];
+
+        // --- ESTADO DO JOGO ---
+        const maxLives = 5;
+        let lives = maxLives;
+        let score = 0;
+        let streak = 0;
+        let correctCount = 0;
+        let currentIndex = 0;
+        let gameMode = 'blocks'; // 'blocks' ou 'shuffled'
+        let activeQuestions = [];
+        let isAnswered = false;
+        let soundEnabled = true;
+        let pendingRestartFromError = false;
+        let highScore = Number(localStorage.getItem('porques_recorde') || 0);
+
+        // --- ÁUDIO SINTÉTICO (WEB AUDIO API) ---
+        let audioCtx = null;
+        function playTone(type) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+                const now = audioCtx.currentTime;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                if (type === 'correct') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(523.25, now);
+                    osc.frequency.exponentialRampToValueAtTime(659.25, now + 0.11);
+                    gain.gain.setValueAtTime(0.08, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.25);
+                    osc.start(now);
+                    osc.stop(now + 0.26);
+                } else {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(220, now);
+                    osc.frequency.exponentialRampToValueAtTime(160, now + 0.18);
+                    gain.gain.setValueAtTime(0.09, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.start(now);
+                    osc.stop(now + 0.3);
+                }
+            } catch (e) {
+                // Ignora erro caso áudio esteja bloqueado
+            }
+        }
+
+        function toggleSound() {
+            soundEnabled = !soundEnabled;
+            document.getElementById('soundOnIcon').classList.toggle('hidden', !soundEnabled);
+            document.getElementById('soundOffIcon').classList.toggle('hidden', soundEnabled);
+        }
+
+        // --- EMBARALHAMENTO ROBUSTO ---
+        function fisherYates(arr) {
+            const copy = [...arr];
+            for (let pass = 0; pass < 3; pass++) {
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+            }
+            return copy;
+        }
+
+        function buildShuffledDeck() {
+            const byType = {
+                'por que': fisherYates(questions.filter(q => q.a === 'por que')),
+                'porque': fisherYates(questions.filter(q => q.a === 'porque')),
+                'por quê': fisherYates(questions.filter(q => q.a === 'por quê')),
+                'porquê': fisherYates(questions.filter(q => q.a === 'porquê'))
+            };
+            const result = [];
+            let lastType = null;
+
+            while (result.length < questions.length) {
+                const available = Object.keys(byType).filter(t => byType[t].length > 0);
+                let pool = available.filter(t => t !== lastType);
+                if (pool.length === 0) pool = available;
+                const picked = pool[Math.floor(Math.random() * pool.length)];
+                result.push(byType[picked].pop());
+                lastType = picked;
+            }
+            return result;
+        }
+
+        function buildBlocksDeck() {
+            const b1 = fisherYates(questions.slice(0, 25));
+            const b2 = fisherYates(questions.slice(25, 50));
+            const b3 = fisherYates(questions.slice(50, 75));
+            const b4 = fisherYates(questions.slice(75, 100));
+            return [...b1, ...b2, ...b3, ...b4];
+        }
+
+        // --- NAVEGAÇÃO ENTRE TELAS ---
+        function showScreen(screenId) {
+            ['startScreen', 'gameScreen', 'endScreen'].forEach(id => {
+                const el = document.getElementById(id);
+                if (id === screenId) {
+                    el.classList.remove('hidden', 'apple-exit');
+                    el.classList.add('apple-enter');
+                } else {
+                    el.classList.add('hidden');
+                    el.classList.remove('apple-enter');
+                }
+            });
+            document.getElementById('homeBtn').classList.toggle('hidden', screenId === 'startScreen');
+        }
+
+        function returnToMenu() {
+            closeFeedbackModal();
+            closeRulesModal();
+            document.getElementById('startRecordDisplay').textContent = highScore;
+            showScreen('startScreen');
+        }
+
+        // --- INÍCIO DO JOGO ---
+        function startGame(mode = 'blocks') {
+            gameMode = mode;
+            lives = maxLives;
+            score = 0;
+            streak = 0;
+            correctCount = 0;
+            currentIndex = 0;
+            isAnswered = false;
+            pendingRestartFromError = false;
+
+            activeQuestions = mode === 'shuffled' ? buildShuffledDeck() : buildBlocksDeck();
+
+            closeFeedbackModal();
+            updateHUD();
+            showScreen('gameScreen');
+            renderQuestion();
+        }
+
+        // --- RENDERIZAÇÃO DA QUESTÃO ---
+        function renderQuestion() {
+            const q = activeQuestions[currentIndex];
+            isAnswered = false;
+
+            const sentenceHTML = q.s.replace(
+                '____',
+                '<span class="inline-block min-w-[84px] border-b border-zinc-500 text-zinc-500 mx-1 px-2">____</span>'
+            );
+            document.getElementById('sentenceDisplay').innerHTML = sentenceHTML;
+            document.getElementById('categoryBadge').textContent = q.c;
+            document.getElementById('questionCounter').textContent = `Questão ${currentIndex + 1} de ${activeQuestions.length}`;
+
+            const pct = Math.round((currentIndex / activeQuestions.length) * 100);
+            document.getElementById('progressBar').style.width = `${pct}%`;
+            document.getElementById('progressPercent').textContent = `${pct}%`;
+
+            updateStageBadge();
+
+            document.querySelectorAll('.option-btn').forEach(btn => {
+                btn.disabled = false;
+                btn.className = 'option-btn apple-btn relative bg-white/[0.02] hover:bg-white/[0.06] border border-white/[0.08] text-zinc-100 font-medium text-base sm:text-lg py-4 sm:py-5 rounded-xl';
+            });
+        }
+
+        function updateStageBadge() {
+            const badge = document.getElementById('stageBadge');
+            if (gameMode === 'shuffled') {
+                badge.textContent = 'Modo Misto';
+                badge.className = 'text-zinc-300';
+                return;
+            }
+            badge.className = 'text-zinc-500';
+            if (currentIndex < 25) badge.textContent = 'Módulo 1/4: por que';
+            else if (currentIndex < 50) badge.textContent = 'Módulo 2/4: porque';
+            else if (currentIndex < 75) badge.textContent = 'Módulo 3/4: por quê';
+            else badge.textContent = 'Módulo 4/4: porquê';
+        }
+
+        function updateHUD() {
+            const livesEl = document.getElementById('livesDisplay');
+            let sticksHTML = '';
+            for (let i = 0; i < maxLives; i++) {
+                const colorClass = i < lives ? 'bg-emerald-500/90' : 'bg-red-500/70';
+                sticksHTML += `<span class="w-4 h-1 rounded-full ${colorClass} transition-colors duration-300"></span>`;
+            }
+            livesEl.innerHTML = sticksHTML;
+            livesEl.setAttribute('aria-label', `${lives} de ${maxLives} vidas`);
+
+            document.getElementById('streakDisplay').textContent = streak;
+            document.getElementById('scoreDisplay').textContent = score;
+            document.getElementById('recordDisplay').textContent = highScore;
+            document.getElementById('startRecordDisplay').textContent = highScore;
+        }
+
+        // --- VERIFICAÇÃO DA RESPOSTA ---
+        function checkAnswer(selected, btnEl) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const q = activeQuestions[currentIndex];
+            const isCorrect = selected === q.a;
+            const buttons = document.querySelectorAll('.option-btn');
+
+            buttons.forEach(b => b.disabled = true);
+
+            const statusPill = document.getElementById('feedbackStatusPill');
+            const titleEl = document.getElementById('feedbackTitle');
+            const textEl = document.getElementById('feedbackText');
+            const nextBtn = document.getElementById('nextBtn');
+            const continueBtn = document.getElementById('continueShuffledBtn');
+
+            pendingRestartFromError = false;
+            continueBtn.classList.add('hidden');
+
+            if (isCorrect) {
+                playTone('correct');
+                correctCount++;
+                streak++;
+                score += 10 + Math.min(streak, 10) * 2;
+                if (score > highScore) {
+                    highScore = score;
+                    localStorage.setItem('porques_recorde', String(highScore));
+                }
+
+                btnEl.classList.remove('bg-white/[0.02]', 'border-white/[0.08]');
+                btnEl.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-200');
+
+                statusPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span class="text-emerald-400">Resposta Correta</span>';
+                titleEl.textContent = q.a;
+                textEl.textContent = q.r;
+                nextBtn.textContent = currentIndex + 1 >= activeQuestions.length ? 'Concluir Avaliação' : 'Prosseguir';
+            } else {
+                playTone('wrong');
+                streak = 0;
+                lives = Math.max(0, lives - 1);
+
+                btnEl.classList.remove('bg-white/[0.02]', 'border-white/[0.08]');
+                btnEl.classList.add('bg-red-500/15', 'border-red-500/40', 'text-red-200', 'animate-shake');
+
+                buttons.forEach(b => {
+                    if (b.textContent.trim().endsWith(q.a)) {
+                        b.classList.add('border-emerald-500/40', 'text-emerald-200');
+                    }
+                });
+
+                statusPill.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-red-400"></span><span class="text-red-400">Resposta Incorreta</span>';
+                titleEl.textContent = `Correto: ${q.a}`;
+                textEl.textContent = q.r;
+
+                if (lives === 0) {
+                    nextBtn.textContent = 'Ver Resultado';
+                } else if (gameMode === 'shuffled') {
+                    pendingRestartFromError = true;
+                    nextBtn.textContent = 'Recomeçar do Módulo 1';
+                    continueBtn.classList.remove('hidden');
+                } else {
+                    nextBtn.textContent = 'Prosseguir';
+                }
+            }
+
+            updateHUD();
+            openFeedbackModal();
+        }
+
+        // --- MODAIS ---
+        function openFeedbackModal() {
+            const modal = document.getElementById('feedbackModal');
+            modal.classList.remove('hidden');
+            setTimeout(() => document.getElementById('nextBtn').focus(), 40);
+        }
+
+        function closeFeedbackModal() {
+            document.getElementById('feedbackModal').classList.add('hidden');
+        }
+
+        function openRulesModal() {
+            document.getElementById('rulesModal').classList.remove('hidden');
+        }
+
+        function closeRulesModal() {
+            document.getElementById('rulesModal').classList.add('hidden');
+        }
+
+        // --- AVANÇAR / CONTINUAR ---
+        function nextQuestion() {
+            closeFeedbackModal();
+
+            if (lives === 0) {
+                endGame(false);
+                return;
+            }
+
+            if (pendingRestartFromError) {
+                startGame('blocks');
+                return;
+            }
+
+            currentIndex++;
+            if (currentIndex >= activeQuestions.length) {
+                endGame(true);
+            } else {
+                renderQuestion();
+            }
+        }
+
+        function continueShuffled() {
+            pendingRestartFromError = false;
+            closeFeedbackModal();
+            currentIndex++;
+            if (currentIndex >= activeQuestions.length) {
+                endGame(true);
+            } else {
+                renderQuestion();
+            }
+        }
+
+        // --- TELA FINAL ---
+        function endGame(completed) {
+            const totalAnswered = Math.max(1, completed ? activeQuestions.length : currentIndex + 1);
+            const accuracy = Math.round((correctCount / totalAnswered) * 100);
+
+            document.getElementById('progressBar').style.width = completed ? '100%' : `${Math.round((currentIndex / activeQuestions.length) * 100)}%`;
+            document.getElementById('endOverline').textContent = completed ? 'Avaliação Concluída' : 'Tentativas Esgotadas';
+            document.getElementById('endTitle').textContent = completed
+                ? (gameMode === 'blocks' ? 'Módulos Concluídos' : 'Excelência Ortográfica')
+                : 'Sessão Encerrada';
+            document.getElementById('endSubtitle').textContent = completed
+                ? (gameMode === 'blocks'
+                    ? 'Você finalizou os quatro módulos de vinte e cinco questões. Avance para o Modo Misto para testar seu domínio sem ordem fixa.'
+                    : 'Você concluiu as cem questões embaralhadas. Deseja iniciar uma nova rodada mista?')
+                : 'As cinco vidas foram utilizadas. Reinicie pelos módulos para consolidar cada regra com tranquilidade.';
+
+            document.getElementById('endCorrect').textContent = `${correctCount}/${activeQuestions.length}`;
+            document.getElementById('endAccuracy').textContent = `${accuracy}%`;
+            document.getElementById('endScore').textContent = score;
+
+            const primaryBtn = document.getElementById('endPrimaryBtn');
+            if (completed && gameMode === 'blocks') {
+                primaryBtn.textContent = 'Avançar para Modo Misto';
+                primaryBtn.onclick = () => startGame('shuffled');
+            } else if (completed) {
+                primaryBtn.textContent = 'Nova Rodada Mista';
+                primaryBtn.onclick = () => startGame('shuffled');
+            } else {
+                primaryBtn.textContent = 'Reiniciar Módulo 1';
+                primaryBtn.onclick = () => startGame('blocks');
+            }
+
+            showScreen('endScreen');
+        }
+
+        // --- ATALHOS DE TECLADO ---
+        document.addEventListener('keydown', (e) => {
+            const gameVisible = !document.getElementById('gameScreen').classList.contains('hidden');
+            const feedbackVisible = !document.getElementById('feedbackModal').classList.contains('hidden');
+            const rulesVisible = !document.getElementById('rulesModal').classList.contains('hidden');
+
+            if (e.key === 'Escape' && rulesVisible) {
+                closeRulesModal();
+                return;
+            }
+
+            if (feedbackVisible && (e.key === 'Enter' || e.key === ' ')) {
+                e.preventDefault();
+                nextQuestion();
+                return;
+            }
+
+            if (gameVisible && !isAnswered && !rulesVisible) {
+                const map = { '1': 0, '2': 1, '3': 2, '4': 3 };
+                if (map[e.key] !== undefined) {
+                    const btns = document.querySelectorAll('.option-btn');
+                    if (btns[map[e.key]]) btns[map[e.key]].click();
+                }
+            }
+        });
+
+        // Inicialização
+        document.getElementById('startRecordDisplay').textContent = highScore;
+        updateHUD();
+    </script>
+</body>
+</html>
